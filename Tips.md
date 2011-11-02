@@ -11,3 +11,7 @@ install zlib libraries **before** installing ruby with ruby-build. Or just insta
 Ubuntu:
 
 `sudo apt-get install zlib1g-dev`
+
+## Installing a 32 bit ruby on 64 bit OS
+
+    CONFIGURE_OPTS="--with-arch=i386" CFLAGS="-arch i386" LDFLAGS="-arch i386" ruby-build options
