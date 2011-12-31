@@ -12,6 +12,10 @@ Ubuntu:
 
 `sudo apt-get install zlib1g-dev`
 
+## removing a ruby version
+
+    rm -rf .rbenv/versions/1.9.3-p0
+
 ## Installing a 32 bit ruby on 64 bit OS
 
     CONFIGURE_OPTS="--with-arch=i386" CFLAGS="-arch i386" LDFLAGS="-arch i386" ruby-build options
