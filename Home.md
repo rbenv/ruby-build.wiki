@@ -19,3 +19,8 @@ Ubuntu:
 ## Installing a 32 bit ruby on 64 bit OS
 
     CONFIGURE_OPTS="--with-arch=i386" CFLAGS="-arch i386" LDFLAGS="-arch i386" ruby-build options
+
+## Make your rubies a little faster
+You can set your CFLAGS to accepted safe values to help get a little more speed. I found this especially useful for REE on MacOSX.
+
+    CFLAGS='-g -O2'
