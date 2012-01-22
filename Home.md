@@ -12,6 +12,12 @@ Ubuntu:
 
 `sudo apt-get install zlib1g-dev`
 
+## Readline support
+
+Install `libreadline-dev` first before running `ruby-build`
+
+`sudo apt-get install libreadline-dev`
+
 ## removing a ruby version
 
     rm -rf .rbenv/versions/1.9.3-p0
