@@ -30,3 +30,13 @@ Install `libreadline-dev` first before running `ruby-build`
 You can set your CFLAGS to accepted safe values to help get a little more speed. I found this especially useful for REE on MacOSX.
 
     CFLAGS='-g -O2'
+
+## Build failed - bad interpreter: Permission denied
+
+If you encounter this error while installing ruby and your server is a VPS, the **/tmp** directory where ruby-build download and compile the packages is probably mounted as **noexec**. You can check with your hosting provider if wether they provide a way to bypass this protection.
+
+If the answer is no, just set the **$TMPDIR** environment variable to wherever you have a write + execution rights. For example:
+
+    export TMPDIR=$HOME/src
+
+Please note you'll have to do it every time you want to install a new version of ruby unless you write this command in your `./.bashrc`. 
