@@ -37,6 +37,6 @@ If you encounter this error while installing ruby and your server is a VPS, the 
 
 If the answer is no, just set the **$TMPDIR** environment variable to wherever you have a write + execution rights. For example:
 
-    export TMPDIR=$HOME/src
+    export TMPDIR="$HOME/src"
 
-Please note you'll have to do it every time you'll want to install a new version of ruby unless you write this command in your `./.bashrc`. 
+Please note you'll have to do it every time you'll want to install a new version of ruby unless you write this command in your `~/.bashrc`. 
