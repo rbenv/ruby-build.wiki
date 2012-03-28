@@ -18,7 +18,7 @@ Install `libreadline-dev` first before running `ruby-build`
 
 `sudo apt-get install libreadline-dev`
 
-## removing a ruby version
+## Removing a ruby version
 
     rm -rf .rbenv/versions/1.9.3-p0
 
@@ -39,4 +39,4 @@ If the answer is no, just set the **$TMPDIR** environment variable to wherever y
 
     export TMPDIR=$HOME/src
 
-Please note you'll have to do it every time you want to install a new version of ruby unless you write this command in your `./.bashrc`. 
+Please note you'll have to do it every time you'll want to install a new version of ruby unless you write this command in your `./.bashrc`. 
