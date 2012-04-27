@@ -40,3 +40,34 @@ If the answer is no, just set the **$TMPDIR** environment variable to wherever y
     export TMPDIR="$HOME/src"
 
 Please note you'll have to do it every time you'll want to install a new version of ruby unless you write this command in your `~/.bashrc`. 
+
+## It seems your ruby installation is missing psych (for YAML output)
+(also see see https://github.com/sstephenson/ruby-build/issues/119 for background)
+It seems your ruby installation is missing psych (for YAML output).
+To eliminate this warning, please install libyaml and reinstall your ruby.
+
+1. Make sure you have libyaml installed (on Gentoo "emerge libyaml")
+2. the yaml that gets built by ruby-build seems to miss the libyaml libraries. Manually installing yaml and ruby can solve this (there may be simpler solutions)
+
+### Install YAML
+```
+  cd /tmp
+  wget http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz
+  tar xzf yaml-0.1.4.tar.gz 
+  cd yaml-0.1.4
+  ./configure --prefix=/usr/local
+  make && make install
+  cd /tmp
+```
+
+### Install Ruby (replace with whatever ruby version you want)
+```
+  wget http://ftp.ruby-lang.org/pub/ruby/1.9/ruby-1.9.3-p194.tar.gz
+  tar xzf ruby-1.9.3-p194.tar.gz 
+  cd ruby-1.9.3-p194
+  ./configure --prefix=/path/to/rbenv/versions/1.9.3-p194 --enable-shared --disable-install-doc --with-opt-dir=/usr/local/lib
+
+  rbenv global ruby-1.9.3-p194
+```
+
+This will put the ruby install where rbenv can find it
