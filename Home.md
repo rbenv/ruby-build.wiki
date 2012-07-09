@@ -66,7 +66,7 @@ To eliminate this warning, please install libyaml and reinstall your ruby.
   tar xzf ruby-1.9.3-p194.tar.gz 
   cd ruby-1.9.3-p194
   ./configure --prefix=/path/to/rbenv/versions/1.9.3-p194 --enable-shared --disable-install-doc --with-opt-dir=/usr/local/lib
-
+  make && make install
   rbenv global 1.9.3-p194
 ```
 
