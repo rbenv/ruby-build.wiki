@@ -26,6 +26,11 @@ Install `libreadline-dev` first before running `ruby-build`
 
     CONFIGURE_OPTS="--with-arch=i386" CFLAGS="-arch i386" LDFLAGS="-arch i386" ruby-build options
 
+## Installing a system-wide Ruby
+If you want to install a Ruby interpreter that's available to all users and system scripts (no rbenv), use `/usr/local/` as the install path. For example:
+
+    ruby-build 1.9.3-p194 /usr/local/
+
 ## Make your rubies a little faster
 You can set your CFLAGS to accepted safe values to help get a little more speed. I found this especially useful for REE on MacOSX.
 
