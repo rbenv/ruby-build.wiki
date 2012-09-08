@@ -18,6 +18,20 @@ Install `libreadline-dev` first before running `ruby-build`
 
 `sudo apt-get install libreadline-dev`
 
+## Installing 1.9.3 on OS X 10.7+, with a working OpenSSL implementation
+
+Ruby 1.9.3 does not seem to work well on OS X 10.7 and newer, and will cause a segmentation fault whenever an SSL connection is opened. To fix this you need to install a newer version of OpenSSL via either [Homebrew] or [MacPorts].
+
+    $ brew install openssl
+
+Once you have OpenSSL you need to know its path. [Homebrew] will warn you about having multiple copies on OS X being dangerous, and won't symlink it into `/usr/local`. But it will tell you a path like `/usr/local/Cellar/openssl/1.0.1c` which you need to know when building. If you forget, run `brew info openssl` to find out where it is. Then with [ruby-build] you can set the make options and build a working version of Ruby.
+
+    $ MAKE_OPTS="--with-openssl-dir=/usr/local/Cellar/openssl/1.0.1c" rbenv install 1.9.3-p194
+
+  [ruby-build]: https://github.com/sstephenson/ruby-build
+  [Homebrew]: http://mxcl.github.com/homebrew/
+  [MacPorts]: http://www.macports.org/
+
 ## Removing a ruby version
 
     rm -rf .rbenv/versions/1.9.3-p0
