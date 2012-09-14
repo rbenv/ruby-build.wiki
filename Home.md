@@ -66,7 +66,20 @@ If the answer is no, just set the **$TMPDIR** environment variable to wherever y
 
     export TMPDIR="$HOME/src"
 
-Please note you'll have to do it every time you'll want to install a new version of ruby unless you write this command in your `~/.bashrc`. 
+Please note you'll have to do it every time you'll want to install a new version of ruby unless you write this command in your `~/.bashrc`.
+
+## Build failed
+
+If you've got something like that:
+
+```
+ rbenv install 1.9.3-p194
+Downloading http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz...
+Installing yaml-0.1.4...
+
+BUILD FAILED
+```
+please, be sure to have "make" installed (```$ sudo apt-get install make```). On Ubuntu Server, by default, it doesn't.
 
 ## It seems your ruby installation is missing psych (for YAML output)
 (also see see https://github.com/sstephenson/ruby-build/issues/119 for background)
