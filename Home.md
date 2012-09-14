@@ -73,7 +73,7 @@ Please note you'll have to do it every time you'll want to install a new version
 If you've got something like that:
 
 ```
- rbenv install 1.9.3-p194
+$ rbenv install 1.9.3-p194
 Downloading http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz...
 Installing yaml-0.1.4...
 
