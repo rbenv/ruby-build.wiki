@@ -111,3 +111,7 @@ To eliminate this warning, please install libyaml and reinstall your ruby.
 ```
 
 This will put the ruby install where rbenv can find it.
+
+## How to install Ruby with rbenv on Ubuntu 12.04
+
+See: http://www.stehem.net/2012/05/08/how-to-install-ruby-with-rbenv-on-ubuntu-12-04.html
