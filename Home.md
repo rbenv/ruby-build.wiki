@@ -44,7 +44,7 @@ Once you have OpenSSL you need to know its path. [Homebrew] will warn you about 
 
     rm -rf .rbenv/versions/1.9.3-p0
 
-## Installing a 32 bit ruby on 64 bit OS
+## Installing a 32 bit ruby on 64 bit Mac OS X (this will *not* work on Linux)
 
     CONFIGURE_OPTS="--with-arch=i386" CFLAGS="-arch i386" LDFLAGS="-arch i386" ruby-build options
 
