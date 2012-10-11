@@ -157,7 +157,7 @@ END_PATCH
 
 Since REE includes `rubygems`, this is the only modification needed.
 
-Ruby 1.8.7 (and thus REE) has a known compiler bug, however will complete the rbenv install process. This bug will cause a segmentation fault whenever a SSL connection is opened, most likely in `timeout.rb`.
+Ruby 1.8.7-p302 and below, and REE (including the current 2012.02 as of this writing) have a known compiler bug, however will complete the rbenv install process. This bug will cause a segmentation fault whenever a SSL connection is opened, most likely in `timeout.rb`.
 
 To fix this, pass in the following compiler flags to the [ruby-build] process:
 
