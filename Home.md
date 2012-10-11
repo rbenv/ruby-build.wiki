@@ -26,6 +26,143 @@ To fix this, pass in the following compiler flags to the [ruby-build] process:
 
     $ CFLAGS="-O2 -fno-tree-dce -fno-optimize-sibling-calls" rbenv install 1.8.7-p302
 
+## Installing 1.8.7/REE on machines with GCC-4.6+ (e.g Fedora and Arch)
+
+Ruby needs to be patched to build with those more modern compilers. 
+
+For 1.8.7 you need to add the following hook to the relevant ruby-build definition:
+
+```bash
+before_install_package() {
+    (
+        patch -p1 <<-"END_PATCH"
+From a9936cf3621b2e34ea44abaabd9a4a3dbef37433 Mon Sep 17 00:00:00 2001
+From: Reza Jelveh
+Date: Thu, 15 Sep 2011 18:51:39 +0200
+Subject: [PATCH] archlinux patch
+
+---
+ ext/dl/depend                               |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/ext/dl/depend b/ext/dl/depend
+index fba3df7..0830ffa 100644
+--- a/ext/dl/depend
++++ b/ext/dl/depend
+@@ -32,15 +32,15 @@ handle.o: dl.h
+ 
+ call.func: $(srcdir)/mkcall.rb ./dlconfig.rb
+ 	@echo "Generating call.func"
+-	@$(RUBY) $(srcdir)/mkcall.rb > $@
++	@$(RUBY) $(srcdir)/mkcall.rb | tee $@
+ 
+ callback.func: $(srcdir)/mkcallback.rb ./dlconfig.rb
+ 	@echo "Generating callback.func"
+-	@$(RUBY) $(srcdir)/mkcallback.rb > $@
++	@$(RUBY) $(srcdir)/mkcallback.rb | tee $@
+ 
+ cbtable.func: $(srcdir)/mkcbtable.rb ./dlconfig.rb
+ 	@echo "Generating cbtable.func"
+-	@$(RUBY) $(srcdir)/mkcbtable.rb > $@
++	@$(RUBY) $(srcdir)/mkcbtable.rb | tee $@
+ 
+ debug:
+ 	$(MAKE) CPPFLAGS="$(CPPFLAGS) -DDEBUG"
+-- 
+1.7.6.1
+END_PATCH
+    )
+}
+```
+
+You need to stub it again before the definition installs `rubygems` (else it will try to patch `rubygems` too):
+
+```bash
+before_install_package() {
+    local stub=1
+}
+```
+
+REE's ```tcmalloc``` will fail to build too, so the patch itself is slightly longer:
+
+```bash
+before_install_package() {
+    (
+        cd source
+        patch -p1 <<-"END_PATCH"
+From a9936cf3621b2e34ea44abaabd9a4a3dbef37433 Mon Sep 17 00:00:00 2001
+From: Reza Jelveh
+Date: Thu, 15 Sep 2011 18:51:39 +0200
+Subject: [PATCH] archlinux patch
+
+---
+ distro/google-perftools-1.7/src/tcmalloc.cc |    9 ++++++++-
+ ext/dl/depend                               |    6 +++---
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/distro/google-perftools-1.7/src/tcmalloc.cc b/distro/google-perftools-1.7/src/tcmalloc.cc
+index 8d94d20..0769425 100644
+--- a/distro/google-perftools-1.7/src/tcmalloc.cc
++++ b/distro/google-perftools-1.7/src/tcmalloc.cc
+@@ -137,6 +137,13 @@
+ # define WIN32_DO_PATCHING 1
+ #endif
+ 
++// GLibc 2.14+ requires the hook functions be declared volatile, based on the value of the
++// define __MALLOC_HOOK_VOLATILE. For compatibility with older/non-GLibc implementations,
++// provide an empty definition.
++#if !defined(__MALLOC_HOOK_VOLATILE)
++#define __MALLOC_HOOK_VOLATILE
++#endif
++
+ using STL_NAMESPACE::max;
+ using STL_NAMESPACE::numeric_limits;
+ using STL_NAMESPACE::vector;
+@@ -1669,5 +1676,5 @@ static void *MemalignOverride(size_t align, size_t size, const void *caller)
+   MallocHook::InvokeNewHook(result, size);
+   return result;
+ }
+-void *(*__memalign_hook)(size_t, size_t, const void *) = MemalignOverride;
++void *(*__MALLOC_HOOK_VOLATILE __memalign_hook)(size_t, size_t, const void *) = MemalignOverride;
+ #endif  // #ifndef TCMALLOC_FOR_DEBUGALLOCATION
+diff --git a/ext/dl/depend b/ext/dl/depend
+index fba3df7..0830ffa 100644
+--- a/ext/dl/depend
++++ b/ext/dl/depend
+@@ -32,15 +32,15 @@ handle.o: dl.h
+ 
+ call.func: $(srcdir)/mkcall.rb ./dlconfig.rb
+ 	@echo "Generating call.func"
+-	@$(RUBY) $(srcdir)/mkcall.rb > $@
++	@$(RUBY) $(srcdir)/mkcall.rb | tee $@
+ 
+ callback.func: $(srcdir)/mkcallback.rb ./dlconfig.rb
+ 	@echo "Generating callback.func"
+-	@$(RUBY) $(srcdir)/mkcallback.rb > $@
++	@$(RUBY) $(srcdir)/mkcallback.rb | tee $@
+ 
+ cbtable.func: $(srcdir)/mkcbtable.rb ./dlconfig.rb
+ 	@echo "Generating cbtable.func"
+-	@$(RUBY) $(srcdir)/mkcbtable.rb > $@
++	@$(RUBY) $(srcdir)/mkcbtable.rb | tee $@
+ 
+ debug:
+ 	$(MAKE) CPPFLAGS="$(CPPFLAGS) -DDEBUG"
+-- 
+1.7.6.1
+END_PATCH
+    )
+}
+```
+
+Since REE includes `rubygems`, this is the only modification needed.
+
+Ruby 1.8.7 (and thus REE) has a known compiler bug, however will complete the rbenv install process. This bug will cause a segmentation fault whenever a SSL connection is opened, most likely in `timeout.rb`.
+
+To fix this, pass in the following compiler flags to the [ruby-build] process:
+
+    $ CFLAGS="-O2 -fno-tree-dce -fno-optimize-sibling-calls" rbenv install 1.8.7-pXXX
+
 ## Installing 1.9.3 on OS X 10.7+, with a working OpenSSL implementation
 
 Ruby 1.9.3 does not seem to work well on OS X 10.7 and newer, and will cause a segmentation fault whenever an SSL connection is opened. To fix this you need to install a newer version of OpenSSL via either [Homebrew] or [MacPorts].
