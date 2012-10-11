@@ -18,6 +18,19 @@ Install `libreadline-dev` first before running `ruby-build`
 
 `sudo apt-get install libreadline-dev`
 
+## Fixing gem install path on Arch Linux
+
+The system Ruby creates a `/etc/gemrc` file which contains `--user-install` as a default flag so that `pacman`-managed gems are not mixed up with externally installed gems. This file is parsed by all `gem` commands, so your rubies will not be self-contained when you run `gem install`, which may or may not (e.g when using rbenv) be what you want.
+
+When you try to install a gem, this typically results in a warning like:
+
+```
+WARNING:  You don't have ${HOME}/.gem/ruby/1.8/bin in your PATH,
+	  gem executables will not run.
+```
+
+All that is needed is to commend out the `gem: --user-install` line.
+
 ## Installing 1.8.7-p302 (and lower) on OS X 10.7+
 
 Ruby 1.8.7 patchlevel 302 (and below) has a known compiler bug, however will complete the rbenv install process. This bug will cause a segmentation fault whenever a SSL connection is opened.
