@@ -232,7 +232,7 @@ BUILD FAILED
 please, be sure to have "make" installed (```$ sudo apt-get install make```). On Ubuntu Server, by default, it doesn't.
 
 ## It seems your ruby installation is missing psych (for YAML output)
-(also see see https://github.com/sstephenson/ruby-build/issues/119 for background)
+(also see https://github.com/sstephenson/ruby-build/issues/119 for background)
 It seems your ruby installation is missing psych (for YAML output).
 To eliminate this warning, please install libyaml and reinstall your ruby.
 
