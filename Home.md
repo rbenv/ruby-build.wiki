@@ -29,7 +29,7 @@ WARNING:  You don't have ${HOME}/.gem/ruby/1.8/bin in your PATH,
 	  gem executables will not run.
 ```
 
-All that is needed is to commend out the `gem: --user-install` line.
+All that is needed is to comment out the `gem: --user-install` line.
 
 ## Installing 1.8.7-p302 (and lower) on OS X 10.7+
 
