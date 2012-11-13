@@ -39,6 +39,18 @@ To fix this, pass in the following compiler flags to the [ruby-build] process:
 
     $ CFLAGS="-O2 -fno-tree-dce -fno-optimize-sibling-calls" rbenv install 1.8.7-p302
 
+## Installing 1.8.7 on OS X 10.8+ (Mountain Lion)
+
+Recent versions of OS X have dropped **gcc** in favor of **clang**. This works fine for Ruby 1.9+ but not for older Rubies. They've additionally removed X Windows by default, which creates issues for the Tcl/Tk bindings.  The following steps work to compile 1.8 without further patches:
+
+1. Install [XQuartz](http://xquartz.macosforge.org/)
+2. Install [Homebrew](http://mxcl.github.com/homebrew) (if you don't have it already)
+3. `brew tap home-brew/dupes` (repository for duplicate system tools)
+4. `brew install apple-gcc4.2`
+5. `export CPPFLAGS=-I/opt/X11/include`
+6. `CC=/usr/local/bin/gcc-4.2 rbenv install 1.8.7-p370`
+
+
 ## Installing 1.8.7/REE on machines with GCC-4.6+ (e.g Fedora and Arch)
 
 Ruby needs to be patched to build with those more modern compilers. 
