@@ -45,8 +45,8 @@ Recent versions of OS X have dropped **gcc** in favor of **clang**. This works f
 
 1. Install [XQuartz](http://xquartz.macosforge.org/)
 2. Install [Homebrew](http://mxcl.github.com/homebrew) (if you don't have it already)
-3. `brew tap home-brew/dupes` (repository for duplicate system tools)
-4. `brew install apple-gcc4.2`
+3. `brew tap homebrew/dupes` (repository for duplicate system tools)
+4. `brew install apple-gcc42`
 5. `export CPPFLAGS=-I/opt/X11/include`
 6. `CC=/usr/local/bin/gcc-4.2 rbenv install 1.8.7-p370`
 
