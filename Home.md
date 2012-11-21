@@ -24,7 +24,7 @@ The system Ruby creates a `/etc/gemrc` file which contains `--user-install` as a
 
 When you try to install a gem, this typically results in a warning like:
 
-```
+```plain
 WARNING:  You don't have ${HOME}/.gem/ruby/1.8/bin in your PATH,
 	  gem executables will not run.
 ```
