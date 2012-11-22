@@ -194,9 +194,9 @@ Ruby 1.9.3 does not seem to work well on OS X 10.7 and newer, and will cause a s
 
     $ brew install openssl
 
-Once you have OpenSSL you need to know its path. [Homebrew] will warn you about having multiple copies on OS X being dangerous, and won't symlink it into `/usr/local`. But it will tell you a path like `/usr/local/Cellar/openssl/1.0.1c` which you need to know when building. If you forget, run `brew info openssl` to find out where it is. Then with [ruby-build] you can set the configure options and build a working version of Ruby.
+Once you have OpenSSL you need to know its path. [Homebrew] will warn you about having multiple copies on OS X being dangerous, and won't symlink it into `/usr/local`. Then with [ruby-build] you can set the configure options and build a working version of Ruby.
 
-    $ CONFIGURE_OPTS="--with-openssl-dir=/usr/local/Cellar/openssl/1.0.1c" rbenv install 1.9.3-p194
+    $ CONFIGURE_OPTS="--with-openssl-dir=`brew --prefix openssl`" rbenv install 1.9.3-p194
 
   [ruby-build]: https://github.com/sstephenson/ruby-build
   [Homebrew]: http://mxcl.github.com/homebrew/
