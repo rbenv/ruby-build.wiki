@@ -1,22 +1,25 @@
 ## zlib
-If you use gem for installing packages and you get
+
+If you use gem for installing packages and you get:
 
     ERROR:  Loading command: install (LoadError)
         cannot load such file -- zlib
     ERROR:  While executing gem ... (NameError)
         uninitialized constant Gem::Commands::InstallCommand
 
-install zlib libraries **before** installing ruby with ruby-build. Or just install ruby again after installing zlib
+you need to install zlib-devel and rebuild Ruby.
 
-Ubuntu:
+* Ubuntu: `sudo apt-get install zlib1g-dev`
+* Fedora: `yum install zlib-devel`
 
-`sudo apt-get install zlib1g-dev`
 
 ## Readline support
 
 Install `libreadline-dev` first before running `ruby-build`
 
-`sudo apt-get install libreadline-dev`
+* Ubuntu: `sudo apt-get install libreadline-dev`
+* Fedora: `yum install readline-devel`
+
 
 ## Fixing gem install path on Arch Linux
 
