@@ -9,7 +9,10 @@ If you use gem for installing packages and you get:
 
 you need to install zlib-devel and rebuild Ruby.
 
-* Ubuntu: `sudo apt-get install zlib1g-dev`
+* Ubuntu: `sudo apt-get install libssl-dev zlib1g-dev`
+
+**NOTE**: `libssl-dev` is required when compiling Ruby, installing `libssl-dev` will actually install `zlib1g-dev`, this will help to eliminate subsequent **openssl (LoadError)** errors when running commands provided by RubyGems (for example vagrant and vmc), which leads to uninstall and re-install Ruby versions (installed before installing `libssl-dev`). 
+
 * Fedora: `yum install zlib-devel`
 
 
