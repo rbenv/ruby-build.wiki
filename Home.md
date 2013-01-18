@@ -22,6 +22,11 @@ Install `libreadline-dev` first before running `ruby-build`
 
 * Ubuntu: `sudo apt-get install libreadline-dev`
 * Fedora: `yum install readline-devel`
+* Mac:
+```bash
+brew install readline ruby-build
+env CONFIGURE_OPTS=--with-readline-dir=`brew --prefix readline` rbenv install 1.9.3-p286
+```
 
 
 ## Fixing gem install path on Arch Linux
