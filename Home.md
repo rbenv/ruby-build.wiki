@@ -29,6 +29,20 @@ env CONFIGURE_OPTS=--with-readline-dir=`brew --prefix readline` rbenv install 1.
 ```
 
 
+## Fixing issue compiling with Clang version 2
+
+If you are using latest Xcode, you likely bump into issue compiling with clang version 2, errors might be like:
+
+```
+error: implicit conversion loses integer precision: 'st_index_t' (aka 'unsigned long') to 'int' [-Werror,-Wshorten-64-to-32]
+```
+
+the fix is very simple, by setting env:
+
+```
+export CFLAGS=-Wno-error=shorten-64-to-32
+```
+
 ## Fixing gem install path on Arch Linux
 
 The system Ruby creates a `/etc/gemrc` file which contains `--user-install` as a default flag so that `pacman`-managed gems are not mixed up with externally installed gems. This file is parsed by all `gem` commands, so your rubies will not be self-contained when you run `gem install`, which may or may not (e.g when using rbenv) be what you want.
