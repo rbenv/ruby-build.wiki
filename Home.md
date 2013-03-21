@@ -285,6 +285,18 @@ BUILD FAILED
 ```
 please, be sure to have "make" installed (```$ sudo apt-get install make```). On Ubuntu Server, by default, it doesn't.
 
+## ruby-build: definition not found
+
+To update your ruby-build definitions:
+
+If you're using Homebrew:
+
+    $ brew upgrade ruby-build
+
+If you have ruby-build installed as an rbenv plugin:
+    
+    $ cd ~/.rbenv/plugins/ruby-build && git pull
+
 ## It seems your ruby installation is missing psych (for YAML output)
 (also see https://github.com/sstephenson/ruby-build/issues/119 for background)
 It seems your ruby installation is missing psych (for YAML output).
