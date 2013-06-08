@@ -56,7 +56,7 @@ WARNING:  You don't have ${HOME}/.gem/ruby/1.8/bin in your PATH,
 
 All that is needed is to comment out the `gem: --user-install` line.
 
-## Installing 2.0.0-p0 on OSX 10.7+
+## Installing 2.0.0-p195 on OSX 10.7+
 
 Latest Xcode's clang version 2+ has problem compiling, so you need to set the compiler flag:
 
@@ -71,7 +71,7 @@ Thus, compiler flag needs to be set to compile against latest libs headers:
 
     $ brew update
     $ brew install readline openssl
-    $ env RUBY_CONFIGURE_OPTS=--with-openssl-dir=`brew --prefix openssl` CONFIGURE_OPTS=--with-readline-dir=`brew --prefix readline` rbenv install 2.0.0-p0
+    $ env RUBY_CONFIGURE_OPTS=--with-openssl-dir=`brew --prefix openssl` CONFIGURE_OPTS=--with-readline-dir=`brew --prefix readline` rbenv install 2.0.0-p195
 
 ## Installing 1.8.7-p302 (and lower) on OS X 10.7+
 
@@ -90,7 +90,7 @@ Recent versions of OS X have dropped **gcc** in favor of **clang**. This works f
 3. `brew tap homebrew/dupes` (repository for duplicate system tools)
 4. `brew install apple-gcc42`
 5. `export CPPFLAGS=-I/opt/X11/include`
-6. `CC=/usr/local/bin/gcc-4.2 rbenv install 1.8.7-p370`
+6. `CC=/usr/local/bin/gcc-4.2 rbenv install 1.8.7-p371`
 
 
 ## Installing 1.8.7/REE on machines with GCC-4.6+ (e.g Fedora and Arch)
