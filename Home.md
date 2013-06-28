@@ -90,7 +90,7 @@ Recent versions of OS X have dropped **gcc** in favor of **clang**. This works f
 3. `brew tap homebrew/dupes` (repository for duplicate system tools)
 4. `brew install apple-gcc42`
 5. `export CPPFLAGS=-I/opt/X11/include`
-6. `CC=/usr/local/bin/gcc-4.2 rbenv install 1.8.7-p371`
+6. `CC=/usr/local/bin/gcc-4.2 rbenv install 1.8.7-p374`
 
 
 ## Installing 1.8.7/REE on machines with GCC-4.6+ (e.g Fedora and Arch)
