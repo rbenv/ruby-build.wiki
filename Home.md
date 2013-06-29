@@ -232,13 +232,20 @@ To fix this, pass in the following compiler flags to the [ruby-build] process:
 
 ## Installing 1.9.3 on OS X 10.7+, with a working OpenSSL implementation
 
-Ruby 1.9.3 does not seem to work well on OS X 10.7 and newer, and will cause a segmentation fault whenever an SSL connection is opened. To fix this you need to install a newer version of OpenSSL via either [Homebrew] or [MacPorts].
+The version of OpenSSL shipped in OS X 10.7 (and newer) can cause segfaults when used with
+ruby 1.9.3.
+
+To fix this you need to install a newer version of OpenSSL via either [Homebrew] or [MacPorts].
+
+[Homebrew] is automatically supported in the latest `ruby-build`:
 
     $ brew install openssl
+    # rbenv now will use Homebrew's OpenSSL automatically.
+    $ rbenv install 1.9.3-p448
 
-Once you have OpenSSL you need to know its path. [Homebrew] will warn you about having multiple copies on OS X being dangerous, and won't symlink it into `/usr/local`. Then with [ruby-build] you can set the configure options and build a working version of Ruby.
+If you don't have [Homebrew] installed then you need to know the path to the openssl installation. Pass the path into `rbenv` like so:
 
-    $ CONFIGURE_OPTS="--with-openssl-dir=`brew --prefix openssl`" rbenv install 1.9.3-p194
+    $ CONFIGURE_OPTS="--with-openssl-dir=/path/to/newer/openssl" rbenv install 1.9.3-p448
 
   [ruby-build]: https://github.com/sstephenson/ruby-build
   [Homebrew]: http://mxcl.github.com/homebrew/
