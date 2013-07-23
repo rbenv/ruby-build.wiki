@@ -40,7 +40,8 @@ Be sure to have `make` installed. Check with:
 
 You can try installing XCode Command Line tools to get GCC:
 
-    xcode-select --install
+1. `xcode-select --install`
+2. `rbenv install 2.0.0-p247`
 
 ### Installing 1.8.7 on OS X 10.8+ (Mountain Lion)
 
