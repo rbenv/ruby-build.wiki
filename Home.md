@@ -34,6 +34,14 @@ Be sure to have `make` installed. Check with:
 
 * Ubuntu: `apt-get install make`
 
+### Installing 2.0 on OS X 10.9 (Mavericks)
+
+    fatal error: 'stdlib.h' file not found
+
+You can try installing XCode Command Line tools to get GCC:
+
+    xcode-select --install
+
 ### Installing 1.8.7 on OS X 10.8+ (Mountain Lion)
 
 Recent versions of OS X have dropped GCC in favor of clang. This works fine for
