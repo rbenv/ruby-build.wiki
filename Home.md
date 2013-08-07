@@ -40,7 +40,7 @@ Be sure to have `make` installed. Check with:
 
 You probably need to install openssl development headers:
 
-* Ubuntu: `apt-get install libopenssl-dev`
+* Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 
 ### Installing 2.0 on OS X 10.9 (Mavericks)
