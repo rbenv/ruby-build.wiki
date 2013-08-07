@@ -132,4 +132,4 @@ TMPDIR="$HOME/src" rbenv install ...
 ```
 
 
-  [Homebrew]: http://mxcl.github.com/homebrew/
+  [Homebrew]: http://brew.sh/
