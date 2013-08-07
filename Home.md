@@ -34,6 +34,15 @@ Be sure to have `make` installed. Check with:
 
 * Ubuntu: `apt-get install make`
 
+### Missing OpenSSL
+
+    The Ruby openssl extension was not compiled. Missing the OpenSSL lib?
+
+You probably need to install openssl development headers:
+
+* Ubuntu: `apt-get install libopenssl-dev`
+* Fedora: `yum install openssl-devel`
+
 ### Installing 2.0 on OS X 10.9 (Mavericks)
 
     fatal error: 'stdlib.h' file not found
@@ -71,7 +80,7 @@ CFLAGS="-O2 -fno-tree-dce -fno-optimize-sibling-calls" rbenv install 1.8.7-p302
 
 Try installing readline and recompiling Ruby.
 
-* Ubuntu: `sudo apt-get install libreadline-dev`
+* Ubuntu: `apt-get install libreadline-dev`
 * Fedora: `yum install readline-devel`
 * Mac OS X with [Homebrew][]:
 
