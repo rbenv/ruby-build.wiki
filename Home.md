@@ -89,6 +89,12 @@ Try installing readline and recompiling Ruby.
     CONFIGURE_OPTS=--with-readline-dir="$(brew --prefix readline)" rbenv install 1.9.3-p286
     ```
 
+* Mac OS X with [MacPorts][]:
+
+    ```sh
+    CFLAGS=-I/opt/local/include/ LDFLAGS=-L/opt/local/lib rbenv install 1.9.3-p392
+    ```
+
 ### Missing zlib
 
     cannot load such file -- zlib
@@ -133,3 +139,4 @@ TMPDIR="$HOME/src" rbenv install ...
 
 
   [Homebrew]: http://brew.sh/
+  [MacPorts]: http://macports.org/
