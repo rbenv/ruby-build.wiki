@@ -86,7 +86,7 @@ Try installing readline and recompiling Ruby.
 
     ```sh
     brew install readline
-    CONFIGURE_OPTS=--with-readline-dir="$(brew --prefix readline)" rbenv install 1.9.3-p286
+    RUBY_CONFIGURE_OPTS=--with-readline-dir="$(brew --prefix readline)" rbenv install 1.9.3-p286
     ```
 
 * Mac OS X with [MacPorts][]:
