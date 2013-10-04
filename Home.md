@@ -33,6 +33,7 @@ Be sure to have `make` installed. Check with:
     which make
 
 * Ubuntu: `apt-get install make`
+* OS X: Install Xcode Command Line Tools
 
 ### Missing OpenSSL
 
