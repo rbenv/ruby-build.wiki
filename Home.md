@@ -1,3 +1,10 @@
+ruby-build is a tool that downloads and compiles various versions of Ruby. It is
+exposed as `rbenv install` through rbenv or simply as `ruby-build` when used
+standalone.
+
+* [Updating ruby-build](wiki#updating-ruby-build)
+* [Troubleshooting](wiki#troubleshooting)
+
 ## Suggested build environment
 
 ruby-build will try its best to download and compile the wanted Ruby version,
