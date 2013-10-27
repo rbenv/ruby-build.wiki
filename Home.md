@@ -1,6 +1,12 @@
 ## Suggested build environment
 
-* Mac OS X:
+ruby-build will try its best to download and compile the wanted Ruby version,
+but sometimes compilation fails because of unmet system dependencies, or
+compilation succeeds but the new Ruby version exhibits weird failures at
+runtime. The following instructions are our recommendations for a sane build
+environment.
+
+* **Mac OS X:**
 
   If you haven't done so, install Xcode Command Line Tools
   (`xcode-select --install`) and [Homebrew][]. Then:
@@ -13,21 +19,21 @@
     brew tap homebrew/dupes && brew install apple-gcc42
     ```
 
-* Ubuntu/Debian:
+* **Ubuntu/Debian:**
 
     ```sh
-    apt-get install build-essential autoconf openssl libssl-dev libyaml-dev \
+    apt-get install build-essential autoconf libssl-dev libyaml-dev \
                     libreadline6 libreadline6-dev zlib1g zlib1g-dev
     ```
 
-* CentOS/Fedora:
+* **CentOS/Fedora:**
 
     ```sh
     yum install gcc-c++ openssl-devel readline readline-devel \
                 zlib zlib-devel libyaml-devel
     ```
 
-* Arch Linux:
+* **Arch Linux:**
 
     ```sh
     pacman -S gcc zlib readline autoconf make
