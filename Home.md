@@ -145,19 +145,5 @@ Try installing libyaml and recompiling Ruby.
 
 See [#119](https://github.com/sstephenson/ruby-build/issues/119) for background.
 
-### "Bad interpreter: Permission denied"
-
-If you encounter this error while installing ruby and your server is a VPS, the
-`/tmp` directory where ruby-build downloads and compiles the packages is probably
-mounted as `noexec`. You can check with your hosting provider whether they
-provide a way to bypass this protection.
-
-If the answer is no, just set the `$TMPDIR` environment variable to wherever you
-have a write & execution rights. For example:
-
-```sh
-TMPDIR="$HOME/src" rbenv install ...
-```
-
 
   [Homebrew]: http://brew.sh/
