@@ -1,3 +1,38 @@
+## Suggested build environment
+
+* Mac OS X:
+
+  If you haven't done so, install Xcode Command Line Tools
+  (`xcode-select --install`) and [Homebrew][]. Then:
+
+    ```sh
+    # optional, but recommended:
+    brew install openssl libyaml
+
+    # required for building Ruby <= 1.9.3-p0:
+    brew tap homebrew/dupes && brew install apple-gcc42
+    ```
+
+* Ubuntu/Debian:
+
+    ```sh
+    apt-get install build-essential autoconf openssl libssl-dev libyaml-dev \
+                    libreadline6 libreadline6-dev zlib1g zlib1g-dev
+    ```
+
+* CentOS/Fedora:
+
+    ```sh
+    yum install gcc-c++ openssl-devel readline readline-devel \
+                zlib zlib-devel libyaml-devel
+    ```
+
+* Arch Linux:
+
+    ```sh
+    pacman -S gcc zlib readline autoconf make
+    ```
+
 ## Updating ruby-build
 
 If you have trouble installing a Ruby version, first try to update ruby-build to
@@ -25,15 +60,6 @@ cd "$(rbenv root)"/plugins/ruby-build && git pull
 
 
 ## Troubleshooting
-
-### Build failed
-
-Be sure to have `make` installed. Check with:
-
-    which make
-
-* Ubuntu: `apt-get install make`
-* OS X: Install Xcode Command Line Tools
 
 ### Missing OpenSSL
 
