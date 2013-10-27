@@ -92,18 +92,6 @@ You can try installing XCode Command Line tools to get GCC:
 1. `xcode-select --install`
 2. `rbenv install 2.0.0-p247`
 
-### Installing 1.8.7 on OS X 10.8+ (Mountain Lion)
-
-Recent versions of OS X have dropped GCC in favor of clang. This works fine for
-Ruby 1.9+ but not for older Rubies. They've additionally removed X Windows by
-default, which creates issues for the Tcl/Tk bindings.
-
-1. Install [XQuartz](http://xquartz.macosforge.org/)
-2. Install [Homebrew][]
-3. `brew tap homebrew/dupes` (repository for duplicate system tools)
-4. `brew install apple-gcc42`
-5. `CPPFLAGS=-I/opt/X11/include rbenv install 1.8.7-p374`
-
 ### 1.8.7-p302 (and lower) segfaults for HTTPS requests on OS X 10.7+
 
 Ruby 1.8.7 patchlevel 302 (and below) has a known compiler bug, however
