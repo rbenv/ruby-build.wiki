@@ -29,15 +29,13 @@ environment.
 * **Ubuntu/Debian:**
 
     ```sh
-    apt-get install build-essential autoconf libssl-dev libyaml-dev \
-                    libreadline6 libreadline6-dev zlib1g zlib1g-dev
+    apt-get install build-essential autoconf libssl-dev libyaml-dev libreadline6 libreadline6-dev zlib1g zlib1g-dev
     ```
 
 * **CentOS/Fedora:**
 
     ```sh
-    yum install gcc-c++ openssl-devel readline readline-devel \
-                zlib zlib-devel libyaml-devel
+    yum install gcc-c++ openssl-devel readline libyaml-devel readline-devel zlib zlib-devel
     ```
 
 * **Arch Linux:**
