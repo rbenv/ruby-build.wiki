@@ -44,6 +44,9 @@ environment.
     pacman -S gcc zlib readline autoconf make
     ```
 
+  If you're using rbenv, remove `--user-install` flag from `/etc/gemrc`.
+
+
 ## Updating ruby-build
 
 If you have trouble installing a Ruby version, first try to update ruby-build to
