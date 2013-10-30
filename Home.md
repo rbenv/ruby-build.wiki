@@ -84,6 +84,14 @@ You probably need to install openssl development headers:
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 
+### Make error for 2.0.0-p247 (and lower) on Fedora/Red Hat
+
+    make[2]: *** [ossl_pkey_ec.o] Error 1
+
+This is [a known issue](https://bugs.ruby-lang.org/issues/8384) with Ruby's
+openssl extension. The solution is to manually build after [applying his
+patch](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff).
+
 ### Installing 2.0 on OS X 10.9 (Mavericks)
 
     fatal error: 'stdlib.h' file not found
