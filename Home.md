@@ -94,6 +94,8 @@ patch](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808
 
 ### Installing 2.0 on OS X 10.9 (Mavericks)
 
+    error: C compiler cannot create executables
+    - or -
     fatal error: 'stdlib.h' file not found
 
 You can try installing XCode Command Line tools to get GCC:
