@@ -84,6 +84,17 @@ You probably need to install openssl development headers:
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 
+### OpenSSL bindings on Debian 8.0 "jessie"
+
+Because of OpenSSL incompatibility in Debian "jessie", Ruby 1.8.7 and 1.9.3 might fail to compile without patching it first:
+
+```sh
+curl -fsSL https://github.com/ruby/ruby/commit/1e7a929c1d44d7a368fbe379211183ac6c972920.patch | \
+  filterdiff --strip=1 | rbenv install -p 1.9.3-p484
+```
+
+`filterdiff` is a program found in "patchutils".
+
 ### Make error for 2.0.0-p247 (and lower) on Fedora/Red Hat
 
     make[2]: *** [ossl_pkey_ec.o] Error 1
