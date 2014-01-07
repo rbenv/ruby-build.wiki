@@ -90,7 +90,7 @@ Because of OpenSSL incompatibility in Debian "jessie", Ruby might fail to compil
 
 ```sh
 curl -fsSL https://github.com/ruby/ruby/commit/1e7a929c1d44d7a368fbe379211183ac6c972920.patch | \
-  filterdiff --strip=1 | rbenv install -p 1.9.3-p484
+  filterdiff --strip=1 -i ext/openssl/ossl_ssl.c | rbenv install -p 1.9.3-p484
 ```
 
 `filterdiff` is a program found in "patchutils".
