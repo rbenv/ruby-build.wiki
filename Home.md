@@ -29,7 +29,7 @@ environment.
 * **Ubuntu/Debian:**
 
     ```sh
-    apt-get install build-essential autoconf libssl-dev libyaml-dev libreadline6 libreadline6-dev zlib1g zlib1g-dev
+    apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6 libreadline6-dev zlib1g zlib1g-dev
     ```
 
 * **CentOS/Fedora:**
