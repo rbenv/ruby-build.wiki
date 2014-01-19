@@ -35,7 +35,7 @@ environment.
 * **CentOS/Fedora:**
 
     ```sh
-    yum install gcc-c++ openssl-devel readline libyaml-devel readline-devel zlib zlib-devel
+    yum install gcc-c++ glibc-headers openssl-devel readline libyaml-devel readline-devel zlib zlib-devel
     ```
 
 * **Arch Linux:**
