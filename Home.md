@@ -103,8 +103,7 @@ This is [a known issue](https://bugs.ruby-lang.org/issues/8384) with Ruby's open
 The solution is to [apply this patch](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff):
 
 ```sh
-curl -fsSL https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff | \
-  rbenv install --patch 2.0.0-p247
+curl -fsSL https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff | filterdiff -x ChangeLog | rbenv install --patch 2.0.0-p247
 ```
 
 ### Installing 2.0 on OS X 10.9 (Mavericks)
