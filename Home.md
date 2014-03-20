@@ -2,8 +2,8 @@ ruby-build is a tool that downloads and compiles various versions of Ruby. It is
 exposed as `rbenv install` through rbenv or simply as `ruby-build` when used
 standalone.
 
-* [Updating ruby-build](wiki#updating-ruby-build)
-* [Troubleshooting](wiki#troubleshooting)
+* [Updating ruby-build](#updating-ruby-build)
+* [Troubleshooting](#troubleshooting)
 
 ## Suggested build environment
 
