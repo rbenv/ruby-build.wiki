@@ -86,9 +86,9 @@ You probably need to install openssl development headers:
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 
-### OpenSSL bindings on Debian 8.0 "jessie"
+### OpenSSL bindings on Debian
 
-Because of OpenSSL incompatibility in Debian "jessie", Ruby might fail to compile without patching it first:
+Because of OpenSSL incompatibility in Debian (7.5 and above), Ruby might fail to compile without patching it first:
 
 ```sh
 curl -fsSL https://github.com/ruby/ruby/commit/1e7a929c1d44d7a368fbe379211183ac6c972920.patch | \
