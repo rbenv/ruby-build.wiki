@@ -174,12 +174,3 @@ See [#119](https://github.com/sstephenson/ruby-build/issues/119) for background.
 
 
   [Homebrew]: http://brew.sh/
-
-### Installing `therubyracer` gem
-   
-I had a problem installing `therubyracer` gem. I solve this issue with the following steps:
-
-1. `brew install apple-gcc42`
-2. `brew uninstall v8` removing `v8` from system
-3. uninstalling `libv8` gem
-4. and finally running `bundle install therubyracer`
