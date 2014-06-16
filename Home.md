@@ -2,7 +2,9 @@ ruby-build is a tool that downloads and compiles various versions of Ruby. It is
 exposed as `rbenv install` through rbenv or simply as `ruby-build` when used
 standalone.
 
+* [Suggested build environment](#suggested-build-environment)
 * [Updating ruby-build](#updating-ruby-build)
+* [Removing an installed version](#removing-an-installed-version)
 * [Troubleshooting](#troubleshooting)
 
 ## Suggested build environment
@@ -73,6 +75,11 @@ Or, if you have it installed via git as an rbenv plugin:
 ```sh
 cd "$(rbenv root)"/plugins/ruby-build && git pull
 ```
+
+
+## Removing an installed version
+
+To remove a Ruby version installed with ruby-build, just delete the Ruby version’s folder. If you installed the version with `rbenv install`, the folder will be within `~/.rbenv/versions`.
 
 
 ## Troubleshooting
