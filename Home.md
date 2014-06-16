@@ -76,11 +76,11 @@ Or, if you have it installed via git as an rbenv plugin:
 cd "$(rbenv root)"/plugins/ruby-build && git pull
 ```
 
-
 ## Removing an installed version
 
-To remove a Ruby version installed with ruby-build, just delete the Ruby version’s folder. If you installed the version with `rbenv install`, the folder will be within `~/.rbenv/versions`.
+If you installed a version with `rbenv install`, you just need to delete the Ruby version’s folder. The folder will be within `~/.rbenv/versions`, and have the same name as the version of Ruby it is (e.g. “1.9.3-p547”). To remove a Ruby version installed with ruby-build, just delete the Ruby version’s folder.
 
+I (a random user) am not sure if removing a version installed directly with `ruby-build` is any different from removing one installed with `rbenv install`. You probably just need to delete the folder you specified, but maybe you will also have to clean up symlinks to it, depending on how you ran it after you installed it.
 
 ## Troubleshooting
 
