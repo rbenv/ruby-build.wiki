@@ -114,7 +114,8 @@ The solution is to [apply this patch](https://bugs.ruby-lang.org/projects/ruby-t
 ```sh
 curl -fsSL https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff | filterdiff -x ChangeLog | rbenv install --patch 2.0.0-p247
 ```
-`Please note both filterdiff and patch is required on the system`.
+Please note both `filterdiff` and `patch` is required on the system. On AWS EC2 AMI image, neither of these is installed by default.
+
 ### Installing 2.0 on OS X 10.9 (Mavericks)
 
     error: C compiler cannot create executables
