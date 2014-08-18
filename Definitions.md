@@ -54,7 +54,7 @@ Build steps:
 * **maglev**: `./install.sh`
 * **topaz**: copies over pre-built Topaz.
 * **jruby**: copies over pre-built JRuby.
-* **ruby** | `ruby setup.rb`. Used when installing RubyGems.
+* **ruby**: `ruby setup.rb`. Used when installing RubyGems.
 * **mac_openssl**: builds OpenSSL on OS X.
 
 Post-build steps:

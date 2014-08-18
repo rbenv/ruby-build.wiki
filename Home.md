@@ -6,6 +6,7 @@ standalone.
 * [Updating ruby-build](#updating-ruby-build)
 * [Removing an installed version](#removing-an-installed-version)
 * [Troubleshooting](#troubleshooting)
+* Writing [[custom build definitions|Definitions]]
 
 ## Suggested build environment
 
