@@ -176,3 +176,14 @@ See [#119](https://github.com/sstephenson/ruby-build/issues/119) for background.
 
 
   [Homebrew]: http://brew.sh/
+
+### `Cannot load such file -- auto_gem` on Gentoo
+
+Gentoo defines a system-wide `RUBYOPT` environment variable that automatically wants to load `auto_gem` whenever any Ruby scripts gets executed. This will fail for Ruby versions other than the system one.
+
+```
+$ cat /etc/env.d/10rubygems
+RUBYOPT="-rauto_gem"
+```
+
+The solution is to configure your shell init script to `export -n RUBYOPT` (unexport) the value from your environment.
