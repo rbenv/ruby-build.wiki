@@ -1,6 +1,6 @@
 ruby-build is a tool that downloads and compiles various versions of Ruby. It is
-exposed as `rbenv install` through rbenv or simply as `ruby-build` when used
-standalone.
+exposed as `rbenv install` through [rbenv][] or simply as `ruby-build` when
+used standalone.
 
 * [Updating ruby-build](#updating-ruby-build)
 * [Troubleshooting](#troubleshooting)
@@ -30,13 +30,13 @@ environment.
 * **Ubuntu/Debian:**
 
     ```sh
-    apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6 libreadline6-dev zlib1g zlib1g-dev
+    apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev
     ```
 
 * **CentOS/Fedora:**
 
     ```sh
-    yum install gcc-c++ glibc-headers glibc-devel openssl-devel readline libyaml-devel readline-devel zlib zlib-devel
+    yum install -y gcc openssl-devel libyaml-devel readline-devel zlib-devel
     ```
 
 * **Arch Linux:**
@@ -93,10 +93,8 @@ Because of OpenSSL incompatibility in Debian (7.5 and above), Ruby might fail to
 
 ```sh
 curl -fsSL https://github.com/ruby/ruby/commit/1e7a929c1d44d7a368fbe379211183ac6c972920.patch | \
-  filterdiff --strip=1 -i a/ext/openssl/ossl_ssl.c | rbenv install -p 1.9.3-p484
+  rbenv install --patch 1.9.3-p484
 ```
-
-`filterdiff` is a program found in "patchutils".
 
 ### Make error for 2.0.0-p247 (and lower) on Fedora/Red Hat
 
@@ -106,9 +104,9 @@ This is [a known issue](https://bugs.ruby-lang.org/issues/8384) with Ruby's open
 The solution is to [apply this patch](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff):
 
 ```sh
-curl -fsSL https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff | filterdiff -x ChangeLog | rbenv install --patch 2.0.0-p247
+curl -fsSL https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff | \
+  rbenv install --patch 2.0.0-p247
 ```
-Please note both `filterdiff` and `patch` is required on the system. On AWS EC2 AMI image, neither of these is installed by default.
 
 ### Installing 2.0 on OS X 10.9 (Mavericks)
 
@@ -174,9 +172,6 @@ Try installing libyaml and recompiling Ruby.
 
 See [#119](https://github.com/sstephenson/ruby-build/issues/119) for background.
 
-
-  [Homebrew]: http://brew.sh/
-
 ### `Cannot load such file -- auto_gem` on Gentoo
 
 Gentoo defines a system-wide `RUBYOPT` environment variable that automatically wants to load `auto_gem` whenever any Ruby scripts gets executed. This will fail for Ruby versions other than the system one.
@@ -187,3 +182,7 @@ RUBYOPT="-rauto_gem"
 ```
 
 The solution is to configure your shell init script to `export -n RUBYOPT` (unexport) the value from your environment.
+
+
+[Homebrew]: http://brew.sh/
+[rbenv]: https://github.com/sstephenson/rbenv#readme
