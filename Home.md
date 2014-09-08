@@ -39,6 +39,12 @@ environment.
     yum install -y gcc openssl-devel libyaml-devel readline-devel zlib-devel
     ```
 
+* **FreeBSD:**
+
+    ```sh
+    pkg install -y gmake
+    ```
+
 * **Arch Linux:**
 
     ```sh
