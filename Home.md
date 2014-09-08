@@ -164,13 +164,17 @@ gems. This setting affects the `gem` command in all Ruby versions, so all gems
 will get installed under `~/.gem` instead of the default install path
 `$(rbenv prefix)/lib/ruby/gems`.
 
-### Missing psych for YAML
+### Missing psych for YAML with Ruby 2.1.0
+
+On *BSD at runtime when you `require "yaml"` or try to use RubyGems:
 
     It seems your ruby installation is missing psych (for YAML output).
+    ...
+    Shared object "libyaml-0.so.2" not found, required by "psych.so"
 
-Try installing libyaml and recompiling Ruby.
+If you can, try upgrading to Ruby 2.1.2 where this issue seems to be fixed. If you need to stay on the current version, however, you can work around the issue by setting LD_LIBRARY_PATH in your environment:
 
-See [#119](https://github.com/sstephenson/ruby-build/issues/119) for background.
+    LD_LIBRARY_PATH="$(rbenv root)/versions/2.1.0/lib:$LD_LIBRARY_PATH" ruby ...
 
 ### `Cannot load such file -- auto_gem` on Gentoo
 
