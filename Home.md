@@ -41,9 +41,7 @@ environment.
 
 * **FreeBSD:**
 
-    ```sh
-    pkg install -y gmake
-    ```
+        pkg install -y gmake
 
 * **Arch Linux:**
 
