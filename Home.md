@@ -183,9 +183,10 @@ Some distributions will mount a tmpfs partition with low disk space to `/tmp`, s
     mount | grep tmp
     df -h | grep tmp
 
-Compiling might take more space, so temporarily resize `/tmp` to allow more usage:
+Compiling MRI requires at least 265 MB, so you should temporarily resize `/tmp` to allow more usage:
 
-    mount -o remount,size=500M,noatime /tmp
+    rm -rf /tmp/ruby-build*
+    mount -o remount,size=300M,noatime /tmp
 
 ### `Cannot load such file -- auto_gem` on Gentoo
 
