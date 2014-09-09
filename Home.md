@@ -42,7 +42,7 @@ environment.
 * **Arch Linux:**
 
     ```sh
-    pacman -S gcc zlib readline autoconf make
+    pacman -S base-devel
     ```
 
   If you're using rbenv:
@@ -175,6 +175,17 @@ On *BSD at runtime when you `require "yaml"` or try to use RubyGems:
 If you can, try upgrading to Ruby 2.1.2 where this issue seems to be fixed. If you need to stay on the current version, however, you can work around the issue by setting LD_LIBRARY_PATH in your environment:
 
     LD_LIBRARY_PATH="$(rbenv root)/versions/2.1.0/lib:$LD_LIBRARY_PATH" ruby ...
+
+### No space left on device
+
+Some distributions will mount a tmpfs partition with low disk space to `/tmp`, such as 250 MB. You can check this with:
+
+    mount | grep tmp
+    df -h | grep tmp
+
+Compiling might take more space, so temporarily resize `/tmp` to allow more usage:
+
+    mount -o remount,size=500M,noatime /tmp
 
 ### `Cannot load such file -- auto_gem` on Gentoo
 
