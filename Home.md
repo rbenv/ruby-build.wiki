@@ -87,6 +87,12 @@ You probably need to install openssl development headers:
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 
+MacPorts users may need to specify OpenSSL's location manually:
+
+```sh
+RUBY_CONFIGURE_OPTS=--with-openssl-dir=/opt/local rbenv install
+```
+
 ### OpenSSL bindings on Debian
 
 Because of OpenSSL incompatibility in Debian (7.5 and above), Ruby might fail to compile without patching it first:
