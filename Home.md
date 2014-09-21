@@ -87,7 +87,7 @@ You probably need to install openssl development headers:
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 
-MacPorts users may need to specify OpenSSL's location manually:
+[MacPorts][] users may need to specify OpenSSL's location manually:
 
 ```sh
 RUBY_CONFIGURE_OPTS=--with-openssl-dir=/opt/local rbenv install
@@ -208,3 +208,4 @@ The solution is to configure your shell init script to `export -n RUBYOPT` (unex
 
 [Homebrew]: http://brew.sh/
 [rbenv]: https://github.com/sstephenson/rbenv#readme
+[MacPorts]: http://www.macports.org/
