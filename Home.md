@@ -206,6 +206,23 @@ RUBYOPT="-rauto_gem"
 The solution is to configure your shell init script to `export -n RUBYOPT` (unexport) the value from your environment.
 
 
+
+### Reduce parallel jobs
+
+you can get an `gcc: internal compiler error: Killed (program cc1)` for example at Dreamhost.
+
+The solution is add `MAKE_OPT=-j2` to environment variables to limit the `make` to do parallel jobs at max of 2. Of course, 2 can be other numbers like 1 or 3, 4. By default `make` will use unlimited jobs it can do.
+
+```bash
+export MAKE_OPT=-j2
+```
+
+or also with writable temp directory:
+```bash
+TMPDIR=~/tmp MAKE_OPTS=-j2 rbenv install 1.9.3-p327
+```
+
+
 [Homebrew]: http://brew.sh/
 [rbenv]: https://github.com/sstephenson/rbenv#readme
 [MacPorts]: http://www.macports.org/
