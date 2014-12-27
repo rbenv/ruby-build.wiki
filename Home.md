@@ -182,6 +182,18 @@ If you can, try upgrading to Ruby 2.1.2 where this issue seems to be fixed. If y
 
     LD_LIBRARY_PATH="$(rbenv root)/versions/2.1.0/lib:$LD_LIBRARY_PATH" ruby ...
 
+### Build failure of fiddle with Ruby 2.2.0
+
+If you use Debian, Ubuntu, try to install ```libffi-dev``` via apt-get.
+
+    $ apt-get install libffi-dev
+
+CentOS, Fedora, try to install ```libffi-devel``` via yum.
+
+    $ yum install libffi-devel
+
+or enabled ```--enabled-shared``` option
+
 ### No space left on device
 
 Some distributions will mount a tmpfs partition with low disk space to `/tmp`, such as 250 MB. You can check this with:
