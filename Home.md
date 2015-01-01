@@ -21,7 +21,7 @@ environment.
 
     ```sh
     # optional, but recommended:
-    brew install openssl libyaml
+    brew install openssl libyaml libffi
 
     # required for building Ruby <= 1.9.3-p0:
     brew tap homebrew/dupes && brew install apple-gcc42
@@ -36,7 +36,7 @@ environment.
 * **CentOS/Fedora:**
 
     ```sh
-    yum install -y gcc openssl-devel libyaml-devel readline-devel zlib-devel
+    yum install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel
     ```
 
 * **Arch Linux:**
