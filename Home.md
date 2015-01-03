@@ -107,11 +107,11 @@ curl -fsSL https://github.com/ruby/ruby/commit/1e7a929c1d44d7a368fbe379211183ac6
     make[2]: *** [ossl_pkey_ec.o] Error 1
 
 This is [a known issue](https://bugs.ruby-lang.org/issues/8384) with Ruby's openssl extension.
-The solution is to [apply this patch](https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff):
+The solution is to [apply this patch](https://github.com/ruby/ruby/commit/0d58bb55985e787364b0235e5e69278d0f0ad4b0.patch):
 
 ```sh
-curl -fsSL https://bugs.ruby-lang.org/projects/ruby-trunk/repository/revisions/41808/diff?format=diff | \
-  rbenv install --patch 2.0.0-p247
+curl -fsSL "https://github.com/ruby/ruby/commit/0d58bb55985e787364b0235e5e69278d0f0ad4b0.patch" | \
+  filterdiff -x a/ChangeLog | rbenv install --patch 2.0.0-p247
 ```
 
 ### Installing 2.0 on OS X 10.9 (Mavericks)
