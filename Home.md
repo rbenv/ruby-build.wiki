@@ -36,13 +36,13 @@ environment.
 * **CentOS/Fedora:**
 
     ```sh
-    yum install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel
+    yum install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
     ```
 
 * **Arch Linux:**
 
     ```sh
-    pacman -S base-devel
+    pacman -S base-devel libffi libyaml openssl zlib
     ```
 
   If you're using rbenv:
