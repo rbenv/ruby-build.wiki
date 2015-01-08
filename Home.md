@@ -38,6 +38,11 @@ environment.
     ```sh
     yum install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
     ```
+* **openSUSE:**
+
+    ```sh
+     zypper install gcc automake gdbm-devel libffi-devel libyaml-devel openssl-devel ncurses-devel readline-devel zlib-devel
+     ```
 
 * **Arch Linux:**
 
