@@ -197,7 +197,9 @@ CentOS, Fedora, try to install ```libffi-devel``` via yum.
 
     $ yum install libffi-devel
 
-or enabled ```--enabled-shared``` option
+or enabled ```--enable-shared``` option
+
+    $ RUBY_CONFIGURE_OPTS=--enable-shared rbenv install 2.2.0
 
 ### No space left on device
 
