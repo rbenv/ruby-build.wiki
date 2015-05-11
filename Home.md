@@ -132,15 +132,17 @@ You can try installing XCode Command Line tools to get GCC:
 
 ### 1.8.7-p302 (and lower) segfaults for HTTPS requests on OS X 10.7+
 
-Ruby 1.8.7 patchlevel 302 (and below) has a known compiler bug, however
-compiling Ruby will finish without errors. The bug will cause a segmentation
-fault whenever an SSL connection is opened.
+Ruby 1.8.7 patchlevel 302 (and below, possibly above, including ruby enterprise edition) 
+have a known compiler bug, however compiling Ruby will finish without errors. 
+The bug will cause a segmentation
+fault whenever an SSL connection is opened, like .../timeout.rb:60: [BUG] Segmentation fault.
 
 Try setting the following flags and recompiling Ruby:
 
 ```sh
 CFLAGS="-O2 -fno-tree-dce -fno-optimize-sibling-calls" rbenv install 1.8.7-p302
 ```
+Or somehow use gcc 4.6 or earlier instead.
 
 ### Trouble with `irb` or `pry`
 
