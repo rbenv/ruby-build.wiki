@@ -27,7 +27,7 @@ environment.
     brew tap homebrew/dupes && brew install apple-gcc42
     ```
 
-* **Ubuntu/Debian:**
+* **Ubuntu/Debian/Mint:**
 
     ```sh
     apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
