@@ -130,6 +130,33 @@ You can try installing XCode Command Line tools to get GCC:
 1. `xcode-select --install`
 2. `rbenv install 2.0.0-p247`
 
+### "mkdir: /Volumes/Macintosh: Not a directory"
+
+This can occur if you have [more than one disk drive][disks] and your home directory is physically mounted on a volume that might have a space in its name, such as "Macintosh HD":
+
+```
+$ df
+/dev/disk2    ...  /
+/dev/disk1s2  ...  /Volumes/Macintosh HD
+```
+
+The easiest solution is to avoid building a Ruby version to any path that has space characters in it. So instead of building into `~/.rbenv/versions/<version>`, which is the default for `rbenv install <version>`, instead you could install into `/opt/rubies/<version>` and symlink `/opt/rubies` as `~/.rbenv/versions` so rbenv continues to work as before:
+
+```sh
+sudo mkdir -p /opt/rubies
+sudo chown "${USER}:staff" /opt/rubies
+rm -rf ~/.rbenv/versions                 # This will DELETE your existing Ruby versions!
+ln -s /opt/rubies ~/.rbenv/versions
+```
+
+Now proceed as following:
+
+```
+ruby-build <version> /opt/rubies/<version>
+```
+
+[disks]: https://github.com/sstephenson/ruby-build/issues/748#issuecomment-95143238
+
 ### 1.8.7-p302 (and lower) segfaults for HTTPS requests on OS X 10.7+
 
 Ruby 1.8.7 patchlevel 302 (and below, possibly above, including ruby enterprise edition) 
