@@ -272,7 +272,7 @@ TMPDIR=~/tmp MAKE_OPTS=-j2 rbenv install 1.9.3-p327
 
 ### Build error of on gcc 4.0.0 ... 4.4.0, -Wno-packed-bitfield-compat
 
-For the combination of some versions of ruby (2.2.0, 2.2.3 any maybe others) with a very old version of gcc (less than 4.4.0) you will get an error:
+For the combination of some versions of ruby (2.2.0, 2.2.3 and maybe others) with a very old version of gcc (less than 4.4.0) you will get an error:
 
 ```
 > rbenv install 2.2.3
@@ -283,7 +283,7 @@ Downloading ruby-2.2.3.tar.gz...
 cc1: error: unrecognized command line option "-Wno-packed-bitfield-compat"
 ```
 
-A workaround with ruby-build is:
+A workaround with `ruby-build --patch` is:
 
     > cat patch.txt  | rbenv install --patch 2.2.3
     Installing ruby-2.2.3...
@@ -291,7 +291,7 @@ A workaround with ruby-build is:
     patching file configure.in
     Installed ruby-2.2.3 to .../.rbenv/versions/2.2.3
 
-With patch.txt being https://gist.github.com/ekr1/7313abef4348daa038dd .
+`patch.txt` can be downloaded at https://gist.github.com/ekr1/7313abef4348daa038dd .
 
 
 [Homebrew]: http://brew.sh/
