@@ -270,7 +270,7 @@ or also with writable temp directory:
 TMPDIR=~/tmp MAKE_OPTS=-j2 rbenv install 1.9.3-p327
 ```
 
-### Build error of on gcc 4.0.0 ... 4.4.0, -Wno-packed-bitfield-compat
+### Build error on gcc < 4.4.0, -Wno-packed-bitfield-compat
 
 For the combination of some versions of ruby (2.2.0, 2.2.3 and maybe others) with a very old version of gcc (less than 4.4.0) you will get an error:
 
