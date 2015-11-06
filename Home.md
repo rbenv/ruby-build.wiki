@@ -272,30 +272,15 @@ TMPDIR=~/tmp MAKE_OPTS=-j2 rbenv install 1.9.3-p327
 
 ### Build error of on gcc 4.0.0 ... 4.4.0, -Wno-packed-bitfield-compat
 
-For the combination of some versions of ruby (2.2.0, 2.3.0 any maybe others) with a very old version of gcc (less than 4.4.0) you will get an error:
+For the combination of some versions of ruby (2.2.0, 2.2.3 any maybe others) with a very old version of gcc (less than 4.4.0) you will get an error:
 
 ```
 > rbenv install 2.2.3
 Downloading ruby-2.2.3.tar.gz...
--> https://dqw8nmjcqpjn7.cloudfront.net/df795f2f99860745a416092a4004b016ccf77e8b82dec956b120f18bdc71edce
-Installing ruby-2.2.3...
 
-BUILD FAILED (Debian 5.0.10 using ruby-build 20151028-6-g01abf98)
+...
 
-Inspect or clean up the working tree at /tmp/ruby-build.20151106133207.27143
-Results logged to /tmp/ruby-build.20151106133207.27143.log
-
-Last 10 log lines:
-eval.c: In function ‘ruby_cleanup’:
-eval.c:185: warning: ‘_th’ may be used uninitialized in this function
-eval.c:175: warning: ‘_th’ may be used uninitialized in this function
-eval.c:165: warning: ‘_th’ may be used uninitialized in this function
-At top level:
 cc1: error: unrecognized command line option "-Wno-packed-bitfield-compat"
-make: *** [proc.o] Error 1
-At top level:
-cc1: error: unrecognized command line option "-Wno-packed-bitfield-compat"
-make: *** [eval.o] Error 1
 ```
 
 A workaround with ruby-build is:
