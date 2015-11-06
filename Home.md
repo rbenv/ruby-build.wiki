@@ -270,6 +270,73 @@ or also with writable temp directory:
 TMPDIR=~/tmp MAKE_OPTS=-j2 rbenv install 1.9.3-p327
 ```
 
+### Build error of on gcc 4.0.0 ... 4.4.0, -Wno-packed-bitfield-compat
+
+For the combination of some versions of ruby (2.2.0, 2.3.0 any maybe others) with a very old version of gcc (less than 4.4.0) you will get an error:
+
+```
+> rbenv install 2.2.3
+Downloading ruby-2.2.3.tar.gz...
+-> https://dqw8nmjcqpjn7.cloudfront.net/df795f2f99860745a416092a4004b016ccf77e8b82dec956b120f18bdc71edce
+Installing ruby-2.2.3...
+
+BUILD FAILED (Debian 5.0.10 using ruby-build 20151028-6-g01abf98)
+
+Inspect or clean up the working tree at /tmp/ruby-build.20151106133207.27143
+Results logged to /tmp/ruby-build.20151106133207.27143.log
+
+Last 10 log lines:
+eval.c: In function ‘ruby_cleanup’:
+eval.c:185: warning: ‘_th’ may be used uninitialized in this function
+eval.c:175: warning: ‘_th’ may be used uninitialized in this function
+eval.c:165: warning: ‘_th’ may be used uninitialized in this function
+At top level:
+cc1: error: unrecognized command line option "-Wno-packed-bitfield-compat"
+make: *** [proc.o] Error 1
+At top level:
+cc1: error: unrecognized command line option "-Wno-packed-bitfield-compat"
+make: *** [eval.o] Error 1
+```
+
+A workaround with ruby-build is:
+
+    > cat patch.txt  | rbenv install --patch 2.2.3
+    Installing ruby-2.2.3...
+    patching file configure
+    patching file configure.in
+    Installed ruby-2.2.3 to .../.rbenv/versions/2.2.3
+
+With patch.txt being:
+
+```
+diff --git a/configure b/configure
+*** a/configure 2015-08-18 16:05:00.000000000 +0200
+--- b/configure 2015-11-06 13:42:27.000000000 +0100
+***************
+*** 7484,7490 ****
+                 -Werror=implicit-function-declaration \
+                 -Werror=division-by-zero \
+                 -Werror=deprecated-declarations \
+-                -Wno-packed-bitfield-compat \
+                 $extra_warning \
+                 ; do
+        if test "$particular_werror_flags" != yes; then
+--- 7484,7489 ----
+diff -cw a/configure.in b/configure.in
+*** a/configure.in      2015-05-19 21:06:36.000000000 +0200
+--- b/configure.in      2015-11-06 13:41:44.000000000 +0100
+***************
+*** 803,809 ****
+                 -Werror=implicit-function-declaration \
+                 -Werror=division-by-zero \
+                 -Werror=deprecated-declarations \
+-                -Wno-packed-bitfield-compat \
+                 $extra_warning \
+                 ; do
+        if test "$particular_werror_flags" != yes; then
+--- 803,808 ----
+```
+
 
 [Homebrew]: http://brew.sh/
 [rbenv]: https://github.com/sstephenson/rbenv#readme
