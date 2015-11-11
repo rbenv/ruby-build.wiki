@@ -39,10 +39,11 @@ environment.
     yum install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
     ```
 
-* **Fedora 22 and above: **
-    ``sh
+* **Fedora 22 and above:**
+    ```sh
     dnf install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
     ```
+
 * **openSUSE:**
 
     ```sh
