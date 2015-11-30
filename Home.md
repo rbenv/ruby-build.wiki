@@ -104,7 +104,7 @@ You probably need to install openssl development headers:
 RUBY_CONFIGURE_OPTS=--with-openssl-dir=/opt/local rbenv install
 ```
 
-### OpenSSL without SSLv3 support: “SSLv3_method” undeclared error
+### OpenSSL “SSLv3_method undeclared” error
 
 On some systems, the provided OpenSSL library will be compiled without SSLv3 support. Ruby 2.2.3 installation will then fail with message:
 
