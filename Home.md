@@ -104,6 +104,21 @@ You probably need to install openssl development headers:
 RUBY_CONFIGURE_OPTS=--with-openssl-dir=/opt/local rbenv install
 ```
 
+### OpenSSL without SSLv3 support: “SSLv3_method” undeclared error
+
+On some systems, the provided OpenSSL library will be compiled without SSLv3 support. Ruby 2.2.3 installation will then fail with message:
+
+```
+error: ‘SSLv3_method’ undeclared here
+```
+
+The workaround is to apply this patch adapted from Ruby trunk:
+
+```sh
+curl -fsSL https://gist.github.com/mislav/055441129184a1512bb5.txt | \
+  rbenv install --patch 2.2.3
+```
+
 ### OpenSSL bindings on Debian
 
 Because of OpenSSL incompatibility in Debian (7.5 and above), Ruby might fail to compile without patching it first:
