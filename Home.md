@@ -276,45 +276,42 @@ The solution is to configure your shell init script to `export -n RUBYOPT` (unex
 
 
 
-### Reduce parallel jobs
+### Lower the number of parallel jobs
 
-you can get an `gcc: internal compiler error: Killed (program cc1)` for example at Dreamhost.
+On hosts that report a large amount of CPU cores, but don't have plenty of RAM, you might get:
 
-The solution is add `MAKE_OPT=-j2` to environment variables to limit the `make` to do parallel jobs at max of 2. Of course, 2 can be other numbers like 1 or 3, 4. By default `make` will use unlimited jobs it can do.
+```
+gcc: internal compiler error: Killed (program cc1)
+```
+
+The solution is to use `MAKE_OPTS=-j2` to limit `make` to maximum of 2 parallel processes:
 
 ```bash
-export MAKE_OPT=-j2
+export MAKE_OPTS=-j2
 ```
 
 or also with writable temp directory:
+
 ```bash
 TMPDIR=~/tmp MAKE_OPTS=-j2 rbenv install 1.9.3-p327
 ```
 
-### Build error on gcc < 4.4.0, -Wno-packed-bitfield-compat
+### Build error `-Wno-packed-bitfield-compat`
 
-For the combination of some versions of ruby (2.2.0, 2.2.3 and maybe others) with a very old version of gcc (less than 4.4.0) you will get an error:
+Newer versions of Ruby built with old version of gcc (less than 4.4.0) might result in an error:
 
 ```
-> rbenv install 2.2.3
-Downloading ruby-2.2.3.tar.gz...
-
-...
-
 cc1: error: unrecognized command line option "-Wno-packed-bitfield-compat"
 ```
 
-A workaround with `ruby-build --patch` is:
+A workaround is to [apply the following patch](https://gist.github.com/ekr1/7313abef4348daa038dd):
 
-    > cat patch.txt  | rbenv install --patch 2.2.3
-    Installing ruby-2.2.3...
-    patching file configure
-    patching file configure.in
-    Installed ruby-2.2.3 to .../.rbenv/versions/2.2.3
-
-`patch.txt` can be downloaded at https://gist.github.com/ekr1/7313abef4348daa038dd .
+```sh
+curl -fsSL https://gist.github.com/ekr1/7313abef4348daa038dd.txt | \
+  rbenv install --patch 2.2.3
+```
 
 
 [Homebrew]: http://brew.sh/
-[rbenv]: https://github.com/sstephenson/rbenv#readme
+[rbenv]: https://github.com/rbenv/rbenv#readme
 [MacPorts]: http://www.macports.org/
