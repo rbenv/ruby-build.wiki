@@ -151,6 +151,15 @@ You can try installing XCode Command Line tools to get GCC:
 1. `xcode-select --install`
 2. `rbenv install 2.0.0-p247`
 
+
+### Installing 1.8.7-p375 on OS X 10.11 (El Capitan)
+
+1. `brew install apple-gcc42 openssl098`
+2. `brew link openssl098 --force`
+3. `ruby-build 1.8.7-p375`
+4. `brew unlink openssl098`
+
+
 ### "mkdir: /Volumes/Macintosh: Not a directory"
 
 This can occur if you have [more than one disk drive][disks] and your home directory is physically mounted on a volume that might have a space in its name, such as "Macintosh HD":
