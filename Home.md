@@ -58,7 +58,7 @@ environment.
 
   If you're using rbenv:
     * remove `--user-install` flag from `/etc/gemrc`.
-    * If you get error with `readline` during the build of `ruby`, use the `RUBY_CONFIGURE_OPTS` to specify where to find `libreadline.so`. By example, to install `ruby 2.1.1`, use the whole following command: `RUBY_CONFIGURE_OPTS=--with-readline-dir="/usr/lib/libreadline.so" rbenv install 2.1.1`. 
+    * If you get error with `readline` during the build of `ruby`, use the `RUBY_CONFIGURE_OPTS` to specify where to find `libreadline.so`. By example, to install `ruby 2.1.1`, use the whole following command: `RUBY_CONFIGURE_OPTS=--with-readline-dir="/usr/lib" rbenv install 2.1.1`. 
 
 
 ## Updating ruby-build
