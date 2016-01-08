@@ -33,16 +33,13 @@ environment.
     apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
     ```
 
-* **CentOS/Fedora 21 and below:**
+* **CentOS/Fedora:**
 
     ```sh
-    yum install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+    yum install -y gcc bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
     ```
 
-* **Fedora 22 and above:**
-    ```sh
-    dnf install -y gcc openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
-    ```
+  For Fedora 22 and above, use `dnf` instead of `yum`.
 
 * **openSUSE:**
 
