@@ -151,10 +151,11 @@ You can try installing XCode Command Line tools to get GCC:
 
 ### Installing 1.8.7-p375 on OS X 10.11 (El Capitan)
 
-1. `brew install apple-gcc42 openssl098`
-2. `brew link openssl098 --force`
-3. `ruby-build 1.8.7-p375`
-4. `brew unlink openssl098`
+1. `brew install apple-gcc42`
+2. `brew install https://github.com/Homebrew/homebrew-versions/raw/586b7e9012a3ed1f9df6c43d0483c65549349289/openssl098.rb`
+3. `brew link openssl098 --force`
+4. `ruby-build 1.8.7-p375`
+5. `brew unlink openssl098`
 
 
 ### "mkdir: /Volumes/Macintosh: Not a directory"
