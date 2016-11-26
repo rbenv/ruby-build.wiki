@@ -116,6 +116,13 @@ curl -fsSL https://gist.github.com/mislav/055441129184a1512bb5.txt | \
   rbenv install --patch 2.2.3
 ```
 
+For older Ruby versions like 1.9.3 the above patch will not work, use this instead:
+
+```sh
+curl -fsSL https://gist.github.com/FiveYellowMice/c50490693d47577cfe7e6ac9fc3bf6cf.txt | \
+  rbenv install --patch 1.9.3-p551
+```
+
 ### OpenSSL bindings on Debian
 
 Because of OpenSSL incompatibility in Debian (7.5 and above), Ruby might fail to compile without patching it first:
