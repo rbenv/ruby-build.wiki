@@ -160,10 +160,7 @@ You can try installing XCode Command Line tools to get GCC:
 
 1. `brew install apple-gcc42`
 2. `brew install https://github.com/Homebrew/homebrew-versions/raw/586b7e9012a3ed1f9df6c43d0483c65549349289/openssl098.rb`
-3. `brew link openssl098 --force`
-4. `ruby-build 1.8.7-p375`
-5. `brew unlink openssl098`
-
+3. `RUBY_CONFIGURE_OPTS=--with-openssl-dir=/usr/local/opt/openssl098 ruby-build 1.8.7-p375`
 
 ### "mkdir: /Volumes/Macintosh: Not a directory"
 
