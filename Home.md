@@ -50,7 +50,7 @@ environment.
 * **Arch Linux:**
 
     ```sh
-    pacman -S base-devel libffi libyaml openssl zlib
+    pacman -S --needed base-devel libffi libyaml openssl zlib
     ```
 
   If you're using rbenv:
