@@ -101,6 +101,20 @@ You probably need to install openssl development headers:
 RUBY_CONFIGURE_OPTS=--with-openssl-dir=/opt/local rbenv install
 ```
 
+### OpenSSL "/usr/include/openssl/asn1_mac.h:10:2: error: #error This file is obsolete; please update your software."
+
+The openssl extension of Ruby version before 2.4 is not compatible with OpenSSL 1.1.x.
+At the moment, most Linux distributions that come with OpenSSL 1.1.0 have a separate package for OpenSSL 1.0.x.
+
+On Debian 9 (stretch), it is `libssl1.0-dev` (note installing this would remove `libssl-dev`).
+
+On Arch Linux, it is `extra/openssl-1.0` package, but it installs the library in non-standard locations. Specify `PKG_CONFIG_PATH` so that Ruby can find.
+
+```
+PKG_CONFIG_PATH=/usr/lib/openssl-1.0/pkgconfig \
+  rbenv install 2.3.4
+```
+
 ### OpenSSL “SSLv3_method undeclared” error
 
 On some systems, the provided OpenSSL library will be compiled without SSLv3 support. Ruby 2.2.3 installation will then fail with message:
