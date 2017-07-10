@@ -30,33 +30,42 @@ environment.
 * **Ubuntu/Debian/Mint:**
 
     ```sh
-    apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
+    apt-get install gcc-6 autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
     ```
 
 * **CentOS/Fedora:**
 
     ```sh
-    yum install -y gcc bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+    # (`dnf install` on Fedora 22+) 
+    yum install -y gcc-6 bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
     ```
-
-  For Fedora 22 and above, use `dnf` instead of `yum`.
 
 * **openSUSE:**
 
     ```sh
-     zypper install gcc automake gdbm-devel libffi-devel libyaml-devel openssl-devel ncurses-devel readline-devel zlib-devel
-     ```
+    zypper install -y gcc6 automake gdbm-devel libffi-devel libyaml-devel libopenssl-devel ncurses-devel readline-devel zlib-devel
+    ```
 
 * **Arch Linux:**
 
     ```sh
-    pacman -S --needed base-devel libffi libyaml openssl zlib
+    pacman -S --needed gcc-5 base-devel libffi libyaml openssl zlib
     ```
 
-  If you're using rbenv:
-    * remove `--user-install` flag from `/etc/gemrc`.
-    * If you get error with `readline` during the build of `ruby`, use the `RUBY_CONFIGURE_OPTS` to specify where to find `libreadline.so`. By example, to install `ruby 2.1.1`, use the whole following command: `RUBY_CONFIGURE_OPTS=--with-readline-dir="/usr/lib" rbenv install 2.1.1`. 
+### Notes
 
+#### GCC compatibility
+
+As of this writing, Ruby may [throw segmentation faults if built with `gcc-7`](https://github.com/rbenv/ruby-build/issues/1092#issuecomment-307013454). Be sure to have a prior version installed, then specify it with the `CC` environment variable before building:
+
+    $ CC=/usr/bin/gcc-6 rbenv install 2.4.0
+
+#### rbenv
+
+    * Ensure that there is no `--user-install` flag in your `/etc/gemrc`.
+    * If compilation fails with a `readline` error, specify the location of `libreadline.so` in the `with-readline-dir` build flag. For example: 
+
+          $ RUBY_CONFIGURE_OPTS="--with-readline-dir=/usr/lib" rbenv install 2.4.0
 
 ## Updating ruby-build
 
