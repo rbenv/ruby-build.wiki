@@ -56,16 +56,18 @@ environment.
 
 #### GCC compatibility
 
-As of this writing, Ruby may [throw segmentation faults if built with `gcc-7`](https://github.com/rbenv/ruby-build/issues/1092#issuecomment-307013454). Be sure to have a prior version installed, then specify it with the `CC` environment variable before building:
+As of this writing, Ruby may [throw segmentation faults if built with `gcc-7`](https://github.com/rbenv/ruby-build/issues/1092#issuecomment-307013454). Be sure to have a prior version of `gcc` installed, then specify it with the `CC` environment variable before building:
 
     $ CC=/usr/bin/gcc-6 rbenv install 2.4.0
 
 #### rbenv
 
-    * Ensure that there is no `--user-install` flag in your `/etc/gemrc`.
-    * If compilation fails with a `readline` error, specify the location of `libreadline.so` in the `with-readline-dir` build flag. For example: 
+  * Ensure that there is no `--user-install` flag in your `/etc/gemrc`.
+  * If compilation fails with a `readline` error, specify the location of `libreadline.so` in the `with-readline-dir` build flag. For example: 
 
-          $ RUBY_CONFIGURE_OPTS="--with-readline-dir=/usr/lib" rbenv install 2.4.0
+        $ RUBY_CONFIGURE_OPTS="--with-readline-dir=/usr/lib" rbenv install 2.4.0
+
+    (Note that Ruby < 2.0 [does not have the `with-readline-dir` flag](https://github.com/rbenv/ruby-build/issues/919#issuecomment-259914593); use `with-opt-dir` instead.)
 
 ## Updating ruby-build
 
