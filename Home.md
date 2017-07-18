@@ -49,7 +49,7 @@ environment.
 * **Arch Linux:**
 
     ```sh
-    pacman -S --needed gcc-5 base-devel libffi libyaml openssl zlib
+    pacman -S --needed gcc5 base-devel libffi libyaml openssl zlib
     ```
 
 ### Notes
