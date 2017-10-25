@@ -14,7 +14,7 @@ compilation succeeds but the new Ruby version exhibits weird failures at
 runtime. The following instructions are our recommendations for a sane build
 environment.
 
-* **Mac OS X:**
+* **macOS:**
 
   If you haven't done so, install Xcode Command Line Tools
   (`xcode-select --install`) and [Homebrew][]. Then:
@@ -93,7 +93,6 @@ Or, if you have it installed via git as an rbenv plugin:
 ```sh
 cd "$(rbenv root)"/plugins/ruby-build && git pull
 ```
-
 
 ## Troubleshooting
 
@@ -180,7 +179,6 @@ You can try installing XCode Command Line tools to get GCC:
 1. `xcode-select --install`
 2. `rbenv install 2.0.0-p247`
 
-
 ### Installing 1.8.7-p375 on OS X 10.11 (El Capitan)
 
 1. `brew install apple-gcc42`
@@ -234,7 +232,7 @@ Try installing readline and recompiling Ruby.
 
 * Ubuntu: `apt-get install libreadline-dev`
 * Fedora: `yum install readline-devel`
-* Mac OS X with [Homebrew][]:
+* macOS with [Homebrew][]:
 
     ```sh
     brew install readline
@@ -310,8 +308,6 @@ RUBYOPT="-rauto_gem"
 
 The solution is to configure your shell init script to `export -n RUBYOPT` (unexport) the value from your environment.
 
-
-
 ### Lower the number of parallel jobs
 
 On hosts that report a large amount of CPU cores, but don't have plenty of RAM, you might get:
@@ -346,7 +342,6 @@ A workaround is to [apply the following patch](https://gist.github.com/ekr1/7313
 curl -fsSL https://gist.github.com/ekr1/7313abef4348daa038dd.txt | \
   rbenv install --patch 2.2.3
 ```
-
 
 [Homebrew]: http://brew.sh/
 [rbenv]: https://github.com/rbenv/rbenv#readme
