@@ -24,7 +24,7 @@ environment.
     brew install openssl libyaml libffi
 
     # required for building Ruby <= 1.9.3-p0:
-    brew tap homebrew/dupes && brew install apple-gcc42
+    brew tap homebrew/core && brew install apple-gcc42
     ```
 
 * **Ubuntu/Debian/Mint:**
