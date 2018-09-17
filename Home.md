@@ -119,7 +119,20 @@ At the moment, most Linux distributions that come with OpenSSL 1.1.0 have a sepa
 
 On Debian 9 (stretch), it is `libssl1.0-dev` (note installing this would remove `libssl-dev`).
 
-On Fedora 27, it is `compat-openssl10-devel`
+On Fedora 27+, it is `compat-openssl10-devel`. If you've already installed `openssl-devel` you will need to remove it and install `compat-openssl10-devel` before building:
+
+```
+# Downgrade openssl-devel for ruby 2.3.1
+dnf remove openssl-devel
+dnf install compat-openssl10-devel
+
+# Install Ruby 2.3.1
+rbenv install 2.3.1
+
+# Upgrade to the latest opessl-devel for newer ruby versions
+dnf remove compat-openssl10-devel
+dnf install openssl-devel
+```
 
 On Arch Linux, it is `extra/openssl-1.0` package, but it installs the library in non-standard locations. Specify `PKG_CONFIG_PATH` so that Ruby can find.
 
