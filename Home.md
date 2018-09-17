@@ -119,10 +119,10 @@ At the moment, most Linux distributions that come with OpenSSL 1.1.0 have a sepa
 
 On Debian 9 (stretch), it is `libssl1.0-dev` (note installing this would remove `libssl-dev`).
 
-On Fedora 27+, it is `compat-openssl10-devel`. If you've already installed `openssl-devel` you will need to remove it and install `compat-openssl10-devel` before building:
+On Fedora 27+, it is `compat-openssl10-devel`. If you've already installed `openssl-devel` you will need to remove it and install `compat-openssl10-devel` before building. For example with Ruby 2.3.1:
 
 ```
-# Downgrade openssl-devel for ruby 2.3.1
+# Downgrade openssl-devel for Ruby 2.3.1
 dnf remove openssl-devel
 dnf install compat-openssl10-devel
 
