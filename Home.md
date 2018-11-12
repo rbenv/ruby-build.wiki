@@ -195,11 +195,10 @@ You can try installing XCode Command Line tools to get GCC:
 1. `xcode-select --install`
 2. `rbenv install 2.0.0-p247`
 
-### Installing 1.8.7-p375 on OS X 10.11 (El Capitan)
+### Installing 1.8.7-p375 on OS X 10.11 (El Capitan) and newer
 
-1. `brew install apple-gcc42`
-2. `brew install https://github.com/Homebrew/homebrew-versions/raw/586b7e9012a3ed1f9df6c43d0483c65549349289/openssl098.rb`
-3. `RUBY_CONFIGURE_OPTS=--with-openssl-dir=/usr/local/opt/openssl098 ruby-build 1.8.7-p375`
+1. `brew install openssl gcc@4.9`
+2. `CC=gcc-4.9 CFLAGS="-O2 -fno-tree-dce -fno-optimize-sibling-calls -I$(brew --prefix openssl)/include" LDFLAGS="-L$(brew --prefix openssl)/lib" rbenv install 1.8.7-p375`
 
 ### "mkdir: /Volumes/Macintosh: Not a directory"
 
