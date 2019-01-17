@@ -59,9 +59,9 @@ environment.
 
 #### GCC compatibility
 
-As of this writing, Ruby may [throw segmentation faults if built with `gcc-7`](https://github.com/rbenv/ruby-build/issues/1092#issuecomment-307013454). Be sure to have a prior version of `gcc` installed, then specify it with the `CC` environment variable before building:
+Ruby versions prior to `2.5.0` may [throw segmentation faults if built with `gcc-7`](https://github.com/rbenv/ruby-build/issues/1092#issuecomment-307013454). The fix has been backported to `2.4.0` (patch 100) and `2.3.5` (patch 350). For older ruby versions, be sure to have a prior version of `gcc` installed, then specify it with the `CC` environment variable before building:
 
-    $ CC=/usr/bin/gcc-6 rbenv install 2.4.0
+    $ CC=/usr/bin/gcc-6 rbenv install 2.3.1
 
 #### rbenv
 
