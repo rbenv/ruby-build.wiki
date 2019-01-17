@@ -50,8 +50,10 @@ environment.
 * **Arch Linux:**
 
     ```sh
-    pacman -S --needed gcc6 base-devel libffi libyaml openssl zlib
+    pacman -S --needed base-devel libffi libyaml openssl zlib
     ```
+
+    If needed, install [gcc6](https://aur.archlinux.org/packages/gcc6) from the AUR.
 
 ### Notes
 
