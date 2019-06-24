@@ -142,6 +142,19 @@ On Arch Linux, it is `extra/openssl-1.0` package, but it installs the library in
 PKG_CONFIG_PATH=/usr/lib/openssl-1.0/pkgconfig \
   rbenv install 2.3.4
 ```
+On Ubuntu 19 (or any version I guess), lets install old openssl 1.0 on custom folder and then use argument options when installing ruby.
+
+```
+$ cd ~/src
+$ wget https://www.openssl.org/source/openssl-1.0.2s.tar.gz
+$ tar xvzf openssl-1.0.2s.tar.gz
+$ cd openssl-1.0.2s
+$ mkdir ~/.rubies/openssl-1.0.2s
+$ ./config --prefix=$HOME/.rubies/openssl-1.0.2s --shared
+$ make
+$ make install
+$ RUBY_CONFIGURE_OPTS=--with-openssl-dir=$HOME/.rubies/openssl-1.0.2s rbenv install 2.3.1
+```
 
 ### OpenSSL “SSLv3_method undeclared” error
 
