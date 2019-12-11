@@ -27,6 +27,12 @@ environment.
     brew tap homebrew/core && brew install apple-gcc42
     ```
 
+* **FreeBSD:**
+
+    ```sh
+    pkg install devel/autoconf devel/bison lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
+    ```
+
 * **Ubuntu/Debian/Mint:**
 
     ```sh
