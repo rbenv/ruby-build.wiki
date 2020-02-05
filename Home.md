@@ -160,6 +160,8 @@ $ ./config --prefix=$HOME/.rubies/openssl-1.0.2s --shared
 $ make
 $ make install
 $ RUBY_CONFIGURE_OPTS=--with-openssl-dir=$HOME/.rubies/openssl-1.0.2s rbenv install 2.3.1
+$ rmdir $HOME/.rubies/openssl-1.0.2s/ssl/certs
+$ ln -s /usr/lib/ssl/certs $HOME/.rubies/openssl-1.0.2s/ssl/certs
 ```
 
 ### OpenSSL “SSLv3_method undeclared” error
