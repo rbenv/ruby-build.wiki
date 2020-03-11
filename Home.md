@@ -65,6 +65,8 @@ environment.
 
     If needed, install [gcc6](https://aur.archlinux.org/packages/gcc6) from the AUR.
 
+### Notes
+
 #### GCC compatibility
 
 Ruby versions prior to `2.5.0` may [throw segmentation faults if built with `gcc-7`](https://github.com/rbenv/ruby-build/issues/1092#issuecomment-307013454). The fix has been backported to `2.4.0` (patch 100) and `2.3.5` (patch 350). For older ruby versions, be sure to have a prior version of `gcc` installed, then specify it with the `CC` environment variable before building:
