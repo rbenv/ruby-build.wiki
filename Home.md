@@ -14,7 +14,7 @@ compilation succeeds but the new Ruby version exhibits weird failures at
 runtime. The following instructions are our recommendations for a sane build
 environment.
 
-* **macOS:**
+### **macOS:**
 
   If you haven't done so, install Xcode Command Line Tools
   (`xcode-select --install`) and [Homebrew][]. Then:
@@ -31,41 +31,39 @@ environment.
     brew info ruby-build
     ```
 
-* **FreeBSD:**
+### **FreeBSD:**
 
     ```sh
     pkg install devel/autoconf devel/bison lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
     ```
 
-* **Ubuntu/Debian/Mint:**
+### **Ubuntu/Debian/Mint:**
 
     ```sh
     # Depending on your version of Ubuntu/Debian/Mint, libgdbm6 won't be available. In that case, try an earlier version such as libgdbm5.
     apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev
     ```
 
-* **CentOS/Fedora:**
+### **CentOS/Fedora:**
 
     ```sh
     # (`dnf install` on Fedora 22+) 
     yum install -y gcc-6 bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
     ```
 
-* **openSUSE:**
+### **openSUSE:**
 
     ```sh
     zypper install -y gcc6 automake gdbm-devel libffi-devel libyaml-devel libopenssl-devel ncurses-devel readline-devel zlib-devel
     ```
 
-* **Arch Linux:**
+### **Arch Linux:**
 
     ```sh
     pacman -S --needed base-devel libffi libyaml openssl zlib
     ```
 
     If needed, install [gcc6](https://aur.archlinux.org/packages/gcc6) from the AUR.
-
-### Notes
 
 #### GCC compatibility
 
