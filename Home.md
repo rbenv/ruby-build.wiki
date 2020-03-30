@@ -21,14 +21,11 @@ If you haven't done so, install Xcode Command Line Tools
 
 ```sh
 # optional, but recommended:
-brew install openssl libyaml libffi
+brew install openssl readline
 
-# to use brew's openssl (note: will not work for ruby < 2.4 that use openssl 1.0)
+# use Homebrew OpenSSL (note: will not work for ruby < 2.4)
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
 rbenv install 2.6.5
-
-# check out caveats for ruby-build that describes possible issues
-brew info ruby-build
 ```
 
 ### **Ubuntu/Debian/Mint:**
