@@ -130,6 +130,12 @@ brew install rbenv/tap/openssl@1.0
 RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.0)" rbenv install 2.3.8
 ```
 
+### `C compiler cannot create executables`
+
+There can be different causes of this error and none of them are usually immediately apparent. However, often the cause is that the build environment is incomplete or broken. Make sure you first follow the instructions in [Suggested build environment](#suggested-build-environment].
+
+Having the Anaconda set of Python tools is [known to cause issues](https://github.com/rbenv/ruby-build/issues/1364) with building Ruby. The only know solution so far is to uninstall Anaconda.
+
 ### `mkdir: /Volumes/Macintosh: Not a directory`
 
 This can occur if you have [more than one disk drive][disks] and your home
