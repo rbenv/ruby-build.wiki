@@ -57,7 +57,7 @@ pkg install devel/autoconf devel/bison lang/gcc databases/gdbm devel/gmake devel
 ### **openSUSE:**
 
 ```sh
-zypper install -y gcc6 automake gdbm-devel libffi-devel libyaml-devel libopenssl-devel make ncurses-devel readline-devel zlib-devel
+zypper install -y gcc automake gdbm-devel libffi-devel libyaml-devel libopenssl-devel make ncurses-devel readline-devel zlib-devel
 ```
 
 ### **Arch Linux:**
