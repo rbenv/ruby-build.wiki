@@ -124,6 +124,17 @@ brew install rbenv/tap/openssl@1.0
 RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.0)" rbenv install 2.3.8
 ```
 
+If an OpenSSL 1.0 package no longer exists for your distro, you can install a shared library from source by downloading a [1.0.x version of the source](https://www.openssl.org/source/old/), unarchiving the files, then running the following from a terminal:
+
+```sh
+# cd into source directory you downloaded and unarchived
+./config --prefix=/opt/openssl-1.0 shared
+make
+make test
+sudo make install
+RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/openssl-1.0" rbenv install 2.3.8
+``` 
+
 In Arch-based Linux, this is done with a different option. See this [Arch Wiki page](https://wiki.archlinux.org/index.php/Rbenv#Troubleshooting).
 
 ### `C compiler cannot create executables`
