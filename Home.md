@@ -137,6 +137,16 @@ RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/openssl-1.0" rbenv install 2.3.8
 
 In Arch-based Linux, this is done with a different option. See this [Arch Wiki page](https://wiki.archlinux.org/index.php/Rbenv#Troubleshooting).
 
+OpenSSL does not come with CA certificates and `Error during failsafe response: SSL_connect returned=1 errno=0 state=error: certificate verify failed` will occur if you don't install the CA Certificates for OpenSSL 1.0.
+
+With Ubuntu for example, you can install the ca-certificate package and link to the CA certificates
+
+```sh
+sudo apt install ca-certificates
+rm -rf /opt/openssl-1.0/ssl/certs
+ln -s /etc/ssl/certs /opt/openssl-1.0/ssl/certs
+```
+
 ### `C compiler cannot create executables`
 
 There can be different causes of this error and none of them are usually immediately apparent. However, often the cause is that the build environment is incomplete or broken. Make sure you first follow the instructions in [Suggested build environment](#suggested-build-environment].
