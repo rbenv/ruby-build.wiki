@@ -48,6 +48,9 @@ dnf install -y gcc make bzip2 openssl-devel libyaml-devel libffi-devel readline-
 
 ```sh
 zypper in gcc bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+
+# Possibly you'll also need devel_basis (build-essential on Debian)
+zypper install -t pattern devel_basis
 ```
 
 ### **FreeBSD:**
