@@ -14,60 +14,49 @@ compilation succeeds but the new Ruby version exhibits weird failures at
 runtime. The following instructions are our recommendations for a sane build
 environment.
 
-### **macOS:**
+### macOS
 
 If you haven't done so, install Xcode Command Line Tools
 (`xcode-select --install`) and [Homebrew][]. Then:
 
 ```sh
-# optional, but recommended:
 brew install openssl@1.1 readline
-
-# use Homebrew OpenSSL (note: will not work for ruby < 2.4)
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
-rbenv install 2.6.5
 ```
 
-### **Ubuntu/Debian/Mint:**
+### Ubuntu/Debian/Mint
 
 ```sh
-# Depending on your version of Ubuntu/Debian/Mint, libgdbm6 won't be available.
-# In that case, try an earlier version such as libgdbm5.
 apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev libdb-dev
 ```
 
-### **CentOS:**
+Depending on your OS version, `libgdbm6` won't be available. In that case, try an earlier version, such as `libgdbm5`.
+
+### CentOS
 
 ```sh
 yum install -y gcc-6 bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
-### **Fedora:**
+### Fedora
 
 ```sh
 dnf install -y gcc make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
-```sh
-zypper in gcc bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
-
-# Possibly you'll also need devel_basis (build-essential on Debian)
-zypper install -t pattern devel_basis
-```
-
-### **FreeBSD:**
+### FreeBSD
 
 ```sh
 pkg install devel/autoconf devel/bison lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
 ```
 
-### **openSUSE:**
+### openSUSE
 
 ```sh
-zypper install -y gcc automake gdbm-devel libffi-devel libyaml-devel libopenssl-devel make ncurses-devel readline-devel zlib-devel
+zypper install -y gcc make automake bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
-### **Arch Linux:**
+### Arch Linux
 
 ```sh
 pacman -S --needed base-devel libffi libyaml openssl zlib
