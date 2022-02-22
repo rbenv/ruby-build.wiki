@@ -14,7 +14,7 @@ compilation succeeds but the new Ruby version exhibits weird failures at
 runtime. The following instructions are our recommendations for a sane build
 environment.
 
-
+### **macOS:**
 
 If you haven't done so, install Xcode Command Line Tools
 (`xcode-select --install`) and [Homebrew][]. Then:
@@ -28,7 +28,7 @@ export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
 rbenv install 2.6.5
 ```
 
-
+### **Ubuntu/Debian/Mint:**
 
 ```sh
 # Depending on your version of Ubuntu/Debian/Mint, libgdbm6 won't be available.
@@ -36,11 +36,13 @@ rbenv install 2.6.5
 apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev libdb-dev
 ```
 
+### **CentOS:**
 
 ```sh
 yum install -y gcc-6 bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
+### **Fedora:**
 
 ```sh
 dnf install -y gcc make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
@@ -59,6 +61,7 @@ zypper install -t pattern devel_basis
 pkg install devel/autoconf devel/bison lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
 ```
 
+### **openSUSE:**
 
 ```sh
 zypper install -y gcc automake gdbm-devel libffi-devel libyaml-devel libopenssl-devel make ncurses-devel readline-devel zlib-devel
@@ -223,7 +226,7 @@ RUBYOPT="-rauto_gem"
 The solution is to configure your shell init script to `export -n RUBYOPT`
 (unexport) the value from your environment.
 
-
+### `gcc: internal compiler error: Killed`
 
 Machines that report a large amount of CPU cores but not enough RAM might
 experience this error when compiling.
