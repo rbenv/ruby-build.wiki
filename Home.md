@@ -185,17 +185,7 @@ space characters in it. So instead of building into
     WARNING:  You don't have ${HOME}/.gem/ruby/1.8/bin in your PATH,
               gem executables will not run.
 
-The system Ruby creates the before_install_package() {
-  local package_name="$1"
-  case "$package_name" in
-  ruby-* )
-    # do something for all Ruby packages
-    ;;
-  esac
-}
-
-install_package ...
-/etc/gemrc` file which contains `--user-install` by
+The system Ruby creates the `/etc/gemrc` file which contains `--user-install` by
 default so that `pacman`-managed gems are not mixed up with externally installed
 gems. This setting affects the `gem` command in all Ruby versions, so all gems
 will get installed under `~/.gem` instead of the default install path
