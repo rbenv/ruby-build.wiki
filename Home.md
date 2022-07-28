@@ -20,7 +20,7 @@ If you haven't done so, install Xcode Command Line Tools
 (`xcode-select --install`) and [Homebrew][]. Then:
 
 ```sh
-brew install openssl@1.1 readline
+brew install openssl@1.1 readline libyaml
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
 ```
 
