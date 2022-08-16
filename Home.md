@@ -229,3 +229,13 @@ MAKE_OPTS=-j2 ruby-build ...
 
  [Homebrew]: http://brew.sh/
  [rbenv]: https://github.com/rbenv/rbenv#readme
+
+### `error: implicit declaration of function 'ffi_prep_closure' is invalid in C99` on recent macOS
+
+Apple changed the default compilation flags of `clang` on later macOS which breaks compilation of older rubies.
+
+To work around this you can disable some errors:
+
+```sh
+RUBY_CFLAGS='-Wno-error=implicit-function-declaration' ruby-build ...
+```
