@@ -47,13 +47,13 @@ dnf install -y gcc patch make bzip2 openssl-devel libyaml-devel libffi-devel rea
 ### FreeBSD
 
 ```sh
-pkg install devel/autoconf devel/bison lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
+pkg install devel/autoconf devel/bison devel/patch lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
 ```
 
 ### openSUSE
 
 ```sh
-zypper install -y gcc make automake bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+zypper install -y gcc make patch automake bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
 ### Arch Linux
