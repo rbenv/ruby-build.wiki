@@ -11,18 +11,27 @@ used standalone.
 ruby-build will try its best to download and compile the wanted Ruby version,
 but sometimes compilation fails because of unmet system dependencies, or
 compilation succeeds but the new Ruby version exhibits weird failures at
-runtime. The following instructions are our recommendations for a sane build
-environment.
+runtime. The following instructions are our recommendations for a reasonable
+build environment.
 
 ### macOS
 
 If you haven't done so, install Xcode Command Line Tools
-(`xcode-select --install`) and [Homebrew][]. Then:
+(`xcode-select --install`) and [Homebrew][].
 
+For **Ruby versions 2.x–3.0**:
 ```sh
 brew install openssl@1.1 readline libyaml
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
 ```
+
+**Ruby 3.1.x** and above requires OpenSSL 3:
+```sh
+brew install openssl@3 readline libyaml
+export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
+```
+
+Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like suggested above is not a strict requirement for installing Ruby on macOS, but it will speed up your Ruby installation and avoid any OpenSSL compilation issues.
 
 ### Ubuntu/Debian/Mint
 
