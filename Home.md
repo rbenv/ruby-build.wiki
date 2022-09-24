@@ -157,7 +157,7 @@ ln -s /etc/ssl/certs /opt/openssl-1.0/ssl/certs
 
 ### `C compiler cannot create executables`
 
-There can be different causes of this error and none of them are usually immediately apparent. However, often the cause is that the build environment is incomplete or broken. Make sure you first follow the instructions in [Suggested build environment](#suggested-build-environment].
+There can be different causes of this error and none of them are usually immediately apparent. However, often the cause is that the build environment is incomplete or broken. Make sure you first follow the instructions in [Suggested build environment](#suggested-build-environment).
 
 Having the Anaconda set of Python tools is [known to cause issues](https://github.com/rbenv/ruby-build/issues/1364) with building Ruby. The only know solution so far is to uninstall Anaconda.
 
