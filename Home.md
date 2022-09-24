@@ -100,6 +100,8 @@ git -C "$(rbenv root)"/plugins/ruby-build pull
 
 ## Troubleshooting
 
+For more troubleshooting tips, check [the Discussions section](https://github.com/rbenv/ruby-build/discussions).
+
 ### Missing OpenSSL
 
     The Ruby openssl extension was not compiled. Missing the OpenSSL lib?
