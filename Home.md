@@ -25,7 +25,7 @@ brew install openssl@1.1 readline libyaml gmp
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
 ```
 
-**Ruby 3.1.x** and above requires OpenSSL 3:
+**Ruby 3.1** and above requires OpenSSL 3:
 ```sh
 brew install openssl@3 readline libyaml gmp
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
@@ -33,7 +33,7 @@ export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
 
 Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like suggested above is not a strict requirement for installing Ruby on macOS, but it will speed up your Ruby installation and avoid any OpenSSL compilation issues.
 
-**Ruby 3.2.x** and above requires Rust compiler if you use YJIT
+**Ruby 3.2** and above requires the Rust compiler if you use [YJIT][]:
 ```sh
 brew install rust
 ```
@@ -53,7 +53,7 @@ Depending on your OS version, `libgdbm6` won't be available. In that case, try a
 yum install -y gcc-6 patch bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
-If you want to use YJIT, you need to use after RHEL8 and install rust.
+If you want to use [YJIT][], you need to use after RHEL8 and install rust.
 
 ```sh
 yum install -y rust
@@ -262,3 +262,6 @@ To work around this you can disable some errors:
 ```sh
 RUBY_CFLAGS='-Wno-error=implicit-function-declaration' ruby-build ...
 ```
+
+
+  [YJIT]: https://github.com/ruby/ruby/blob/master/doc/yjit/yjit.md
