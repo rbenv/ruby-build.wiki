@@ -21,54 +21,66 @@ If you haven't done so, install Xcode Command Line Tools
 
 For **Ruby versions 2.x–3.0**:
 ```sh
-brew install openssl@1.1 readline libyaml
+brew install openssl@1.1 readline libyaml gmp
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
 ```
 
 **Ruby 3.1.x** and above requires OpenSSL 3:
 ```sh
-brew install openssl@3 readline libyaml
+brew install openssl@3 readline libyaml gmp
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
 ```
 
 Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like suggested above is not a strict requirement for installing Ruby on macOS, but it will speed up your Ruby installation and avoid any OpenSSL compilation issues.
 
+**Ruby 3.2.x** and above rquires Rust compiler if you use YJIT
+```sh
+brew install rust
+```
+
+
 ### Ubuntu/Debian/Mint
 
 ```sh
-apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libgmp-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev libdb-dev uuid-dev
+apt-get install autoconf bison patch build-essential rustc libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libgmp-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev libdb-dev uuid-dev
 ```
 
 Depending on your OS version, `libgdbm6` won't be available. In that case, try an earlier version, such as `libgdbm5`.
 
-### CentOS
+### RHEL/CentOS
 
 ```sh
 yum install -y gcc-6 patch bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
+If you want to use YJIT, you need to use after RHEL8 and install rust.
+
+```sh
+yum install -y rust
+```
+
 ### Fedora
 
 ```sh
-dnf install -y gcc patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+dnf install -y gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
 ### FreeBSD
 
 ```sh
-pkg install devel/autoconf devel/bison devel/patch lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
+pkg install devel/autoconf devel/bison devel/patch lang/gcc lang/rust databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
 ```
 
 ### openSUSE
 
 ```sh
-zypper install -y gcc make patch automake bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+zypper install -y gcc make rust patch automake bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
 ### Arch Linux
 
 ```sh
-pacman -S --needed base-devel libffi libyaml openssl zlib
+pacman -S --needed base-devel rust libffi libyaml openssl zlib
 ```
 
 If needed, install [gcc6](https://aur.archlinux.org/packages/gcc6) from the AUR.
