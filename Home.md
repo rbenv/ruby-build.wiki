@@ -33,7 +33,7 @@ export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
 
 Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like suggested above is not a strict requirement for installing Ruby on macOS, but it will speed up your Ruby installation and avoid any OpenSSL compilation issues.
 
-**Ruby 3.2.x** and above rquires Rust compiler if you use YJIT
+**Ruby 3.2.x** and above requires Rust compiler if you use YJIT
 ```sh
 brew install rust
 ```
