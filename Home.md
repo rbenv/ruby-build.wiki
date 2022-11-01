@@ -129,6 +129,18 @@ MacPorts users may need to specify OpenSSL's location manually:
 RUBY_CONFIGURE_OPTS=--with-openssl-dir=/opt/local rbenv install
 ```
 
+### Ruby 3.1.x on Apple Silicon
+
+Some macOS users on M1 laptops have experienced the following failures:
+
+```
+dyld: could not load inserted library
+...
+incompatible architecture (have 'arm64', need 'arm64e')
+```
+
+See [this discussion for workarounds](https://github.com/rbenv/ruby-build/discussions/1961#discussioncomment-4031745).
+
 ### OpenSSL version compatibility
 
 Ruby < 2.4 is **not compatible** with OpenSSL 1.1.
