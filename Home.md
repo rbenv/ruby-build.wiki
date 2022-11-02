@@ -122,6 +122,7 @@ You probably need to install openssl development headers:
 
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
+* Void Linux: `xbps-install -Su openssl-devel`
 
 MacPorts users may need to specify OpenSSL's location manually:
 
