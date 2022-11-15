@@ -38,7 +38,7 @@ Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like sugges
 brew install rust
 ```
 
-**Ruby 3.2** and above requires Bison 3.0 or above:
+**Ruby 3.2.0-dev** and above (only `-dev` versions) require Bison 3+:
 ```sh
 brew install bison
 ```
