@@ -102,7 +102,7 @@ which ruby-build
 ls "$(rbenv root)"/plugins
 ```
 
-If it's in `/usr/local/bin` on a Mac, you've probably installed it via
+If it's in `/opt/homebrew/bin` or `/usr/local/bin` on a Mac, you've probably installed it via
 [Homebrew][]:
 
 ```
