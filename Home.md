@@ -40,7 +40,9 @@ brew install rust
 
 **Ruby 3.2.0-dev** and above (only `-dev` versions) require Bison 3+:
 ```sh
-brew install bison
+brew install bison openssl@3 readline libyaml gmp
+export PATH="$(brew --prefix bison)/bin:$PATH"
+export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
 ```
 
 
