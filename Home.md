@@ -38,18 +38,10 @@ Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like sugges
 brew install rust
 ```
 
-**Ruby 3.2.0-dev** and above (only `-dev` versions) require Bison 3+:
-```sh
-brew install bison openssl@3 readline libyaml gmp
-export PATH="$(brew --prefix bison)/bin:$PATH"
-export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
-```
-
-
 ### Ubuntu/Debian/Mint
 
 ```sh
-apt-get install autoconf bison patch build-essential rustc libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libgmp-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev libdb-dev uuid-dev
+apt-get install autoconf patch build-essential rustc libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libgmp-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev libdb-dev uuid-dev
 ```
 
 Depending on your OS version, `libgdbm6` won't be available. In that case, try an earlier version, such as `libgdbm5`.
