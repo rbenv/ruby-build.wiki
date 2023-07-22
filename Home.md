@@ -90,6 +90,18 @@ pacman -S --needed base-devel rust libffi libyaml openssl zlib
 
 If needed, install [gcc6](https://aur.archlinux.org/packages/gcc6) from the AUR.
 
+### Alpine Linux
+
+```sh
+apk add build-base gcc6 patch bzip2 libffi-dev openssl-dev ncurses-dev gdbm-dev zlib-dev readline-dev yaml-dev
+```
+
+If you plan to use YJIT, the `rust` package will also be required
+
+```sh
+apk add rust
+```
+
 ## Updating ruby-build
 
 If you have trouble installing a Ruby version, first try to update ruby-build to
