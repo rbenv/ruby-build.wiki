@@ -38,6 +38,12 @@ Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like sugges
 brew install rust
 ```
 
+In a MacPorts environment:
+```sh
+sudo port install libyaml openssl3 # if building OpenSSL 3
+export RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/local/libexec/openssl3 --with-libyaml-dir=/opt/local/"
+```
+
 ### Ubuntu/Debian/Mint
 
 ```sh
