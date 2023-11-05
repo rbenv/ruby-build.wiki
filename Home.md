@@ -16,18 +16,14 @@ build environment.
 
 ### macOS
 
-If you haven't done so, install Xcode Command Line Tools
-(`xcode-select --install`) and [Homebrew][].
+We recommend using [Homebrew][] to manage installing packages on macOS.
 
-For **Ruby versions 2.x–3.0**:
 ```sh
-brew install openssl@1.1 readline libyaml gmp
-export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
-```
-
-**Ruby 3.1** and above requires OpenSSL 3:
-```sh
+# install Xcode Command Line Tools
+xcode-select --install
+# install dependencies with Homebrew
 brew install openssl@3 readline libyaml gmp
+# link Ruby to Homebrew OpenSSL
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
 ```
 
@@ -96,7 +92,7 @@ If needed, install [gcc6](https://aur.archlinux.org/packages/gcc6) from the AUR.
 apk add build-base gcc6 patch bzip2 libffi-dev openssl-dev ncurses-dev gdbm-dev zlib-dev readline-dev yaml-dev
 ```
 
-If you plan to use YJIT, the `rust` package will also be required
+If you plan to use [YJIT][], the `rust` package will also be required
 
 ```sh
 apk add rust
@@ -141,6 +137,10 @@ You probably need to install openssl development headers:
 * Fedora: `yum install openssl-devel`
 * Void Linux: `xbps-install -Su openssl-devel`
 
+If that did not help, something else might have caused Ruby's `openssl` extension to fail while compiling, but often there will not be any further information in the build log about this.
+
+To look into the build log for the `openssl` extension specifically, take a note of the build directory named in `Inspect or clean up the working tree at <DIR>` of ruby-build's output, then find the `ext/openssl/mkmf.log` file there.
+
 ### Ruby 3.1.x on Apple Silicon
 
 Some macOS users on M1 laptops have experienced the following failures:
@@ -152,46 +152,6 @@ incompatible architecture (have 'arm64', need 'arm64e')
 ```
 
 See [this discussion for workarounds](https://github.com/rbenv/ruby-build/discussions/1961#discussioncomment-4031745).
-
-### OpenSSL version compatibility
-
-Ruby < 2.4 is **not compatible** with OpenSSL 1.1.
-
-When building Ruby 2.3 or older, you must ensure that OpenSSL 1.0 is available
-somewhere on the system and point to it via the `--with-openssl-dir` configure
-flag. At the moment, most Linux distributions that come with OpenSSL 1.1 have a
-separate package for OpenSSL 1.0.
-
-For example:
-
-```sh
-# with Homebrew on macOS
-brew install rbenv/tap/openssl@1.0
-RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.0)" rbenv install 2.3.8
-```
-
-If an OpenSSL 1.0 package no longer exists for your distro, you can install a shared library from source by downloading a [1.0.x version of the source](https://www.openssl.org/source/old/), unarchiving the files, then running the following from a terminal:
-
-```sh
-# cd into source directory you downloaded and unarchived
-./config --prefix=/opt/openssl-1.0 shared
-make
-make test
-sudo make install
-RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/openssl-1.0" rbenv install 2.3.8
-``` 
-
-In Arch-based Linux, this is done with a different option. See this [Arch Wiki page](https://wiki.archlinux.org/index.php/Rbenv#Troubleshooting).
-
-OpenSSL does not come with CA certificates and `Error during failsafe response: SSL_connect returned=1 errno=0 state=error: certificate verify failed` will occur if you don't install the CA Certificates for OpenSSL 1.0.
-
-With Ubuntu for example, you can install the ca-certificate package and link to the CA certificates
-
-```sh
-sudo apt install ca-certificates
-rm -rf /opt/openssl-1.0/ssl/certs
-ln -s /etc/ssl/certs /opt/openssl-1.0/ssl/certs
-```
 
 ### `C compiler cannot create executables`
 
@@ -276,16 +236,4 @@ MAKE_OPTS=-j2 ruby-build ...
 
  [Homebrew]: http://brew.sh/
  [rbenv]: https://github.com/rbenv/rbenv#readme
-
-### `error: implicit declaration of function 'ffi_prep_closure' is invalid in C99` on recent macOS
-
-Apple changed the default compilation flags of `clang` on later macOS which breaks compilation of older rubies.
-
-To work around this you can disable some errors:
-
-```sh
-RUBY_CFLAGS='-Wno-error=implicit-function-declaration' ruby-build ...
-```
-
-
-  [YJIT]: https://github.com/ruby/ruby/blob/master/doc/yjit/yjit.md
+ [YJIT]: https://github.com/ruby/ruby/blob/master/doc/yjit/yjit.md

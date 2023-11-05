@@ -30,8 +30,7 @@ CONDITION is a way to specify that this package is optional and will only be
 installed if the function of the same name returns a success status. Some
 condition functions used in built-in definitions are:
 
-* **needs_yaml**: true if there isn't an adequate libyaml found on the system
-* **has_broken_mac_openssl**: true for Apple-patched openssl v0.9.8
+* **needs_openssl**: true if there isn't an adequate OpenSSL version found on the system
 
 
 Build steps
@@ -39,38 +38,24 @@ Build steps
 
 Pre-build steps:
 
-* **ldflags_dirs**: Ensures that directories listed in `LDFLAGS` exist.
-  Necessary workaround for some Ruby versions.
-* **auto_tcltk**: Detects XQuartz on OS X or disables TK.
 * **autoconf**: Runs `autoconf`. Prerequisite for "standard" step when fetching
   Ruby versions from git/SVN.
 
 Build steps:
 
 * **standard**: `./configure` + `make`. This is the default.
-* **ree_installer**: invokes REE's own `./installer`.
 * **rbx**: `bundle` + `./configure` + `rake install` for Rubinius.
 * **mruby**: `rake`
 * **maglev**: `./install.sh`
-* **topaz**: copies over pre-built Topaz.
 * **jruby**: copies over pre-built JRuby.
+* **truffleruby**: copies over pre-built TruffleRuby and runs its post-install hook.
+* **topaz**: copies over pre-built Topaz.
 * **ruby**: `ruby setup.rb`. Used when installing RubyGems.
-* **mac_openssl**: builds OpenSSL on OS X.
+* **openssl**: builds OpenSSL.
 
 Post-build steps:
 
 * **verify_openssl**: Checks that openssl extension can be loaded.
-
-
-Constraints
------------
-
-These constraints should appear in the beginning of the build definition to
-check whether the system is compatible with the Ruby version:
-
-* **require_gcc**: ensures that gcc is not LLVM-based.
-  Required check for Ruby <= 1.9.3-p0.
-* **require_java7**: necessary for JRuby 9000 operation.
 
 
 Hooks
