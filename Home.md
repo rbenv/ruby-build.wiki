@@ -38,12 +38,6 @@ Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like sugges
 brew install rust
 ```
 
-In a MacPorts environment:
-```sh
-sudo port install libyaml openssl3 # if building OpenSSL 3
-export RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/local/libexec/openssl3 --with-libyaml-dir=/opt/local/"
-```
-
 ### Ubuntu/Debian/Mint
 
 ```sh
@@ -146,12 +140,6 @@ You probably need to install openssl development headers:
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 * Void Linux: `xbps-install -Su openssl-devel`
-
-MacPorts users may need to specify OpenSSL's location manually:
-
-```sh
-RUBY_CONFIGURE_OPTS=--with-openssl-dir=/opt/local rbenv install
-```
 
 ### Ruby 3.1.x on Apple Silicon
 
