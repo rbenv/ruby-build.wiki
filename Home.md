@@ -23,15 +23,14 @@ We recommend using [Homebrew][] to manage installing packages on macOS.
 xcode-select --install
 # install dependencies with Homebrew
 brew install openssl@3 readline libyaml gmp
-# link Ruby to Homebrew OpenSSL
-export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
 ```
 
-Using RUBY_CONFIGURE_OPTS to link to a specific OpenSSL installation like suggested above is not a strict requirement for installing Ruby on macOS, but it will speed up your Ruby installation and avoid any OpenSSL compilation issues.
+It is _no longer necessary to set RUBY_CONFIGURE_OPTS_ to explicitly link to Homebrew OpenSSL, since ruby-build will now automatically detect and link to a compatible OpenSSL version.
 
 **Ruby 3.2** and above requires the Rust compiler if you want to have [YJIT][] enabled:
 ```sh
 brew install rust
+ruby-build 3.2.2 /opt/rubies/ruby-3.2.2 -- --enable-yjit
 ```
 
 ### Ubuntu/Debian/Mint
@@ -140,6 +139,11 @@ You probably need to install openssl development headers:
 If that did not help, something else might have caused Ruby's `openssl` extension to fail while compiling, but often there will not be any further information in the build log about this.
 
 To look into the build log for the `openssl` extension specifically, take a note of the build directory named in `Inspect or clean up the working tree at <DIR>` of ruby-build's output, then find the `ext/openssl/mkmf.log` file there.
+
+If you have multiple OpenSSL versions installed on the system, it might help to pick one explicitly:
+```sh
+ruby-build <version> <destination> -- --with-openssl-dir="$(brew --prefix openssl@3)"
+```
 
 ### Ruby 3.1.x on Apple Silicon
 
