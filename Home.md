@@ -44,7 +44,7 @@ Depending on your OS version, `libgdbm6` won't be available. In that case, try a
 ### RHEL/CentOS
 
 ```sh
-yum install -y gcc-6 patch bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+yum install -y autoconf gcc-6 patch bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
 If you want to use [YJIT][], you need to use after RHEL8 and install rust.
@@ -56,13 +56,7 @@ yum install -y rust
 ### Fedora
 
 ```sh
-dnf install -y gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
-```
-
-For Ruby < 3 you'll also need to install the following perl modules:
-
-```sh
-dnf install perl-FindBin perl-File-Compare
+dnf install -y autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
 ### FreeBSD
