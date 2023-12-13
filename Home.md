@@ -27,6 +27,12 @@ brew install openssl@3 readline libyaml gmp
 
 It is _no longer necessary to set RUBY_CONFIGURE_OPTS_ to explicitly link to Homebrew OpenSSL, since ruby-build will now automatically detect and link to a compatible OpenSSL version.
 
+**Ruby 3.0** or older versions need OpenSSL 1.1 instead of OpenSSL 3. (Note that these Ruby versions are now unsupported upstream and might experience other build failures depending on OS and CPU architecture combinations.)
+```sh
+# only for Ruby 3.0, 2.7, or older
+brew install openssl@1.1
+```
+
 **Ruby 3.2** and above requires the Rust compiler if you want to have [YJIT][] enabled:
 ```sh
 brew install rust
