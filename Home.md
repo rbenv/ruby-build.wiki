@@ -130,15 +130,19 @@ For more troubleshooting tips, check [the Discussions section](https://github.co
 
     The Ruby openssl extension was not compiled. Missing the OpenSSL lib?
 
-You probably need to install openssl development headers:
+You may need to install openssl development headers:
 
 * Ubuntu: `apt-get install libssl-dev`
 * Fedora: `yum install openssl-devel`
 * Void Linux: `xbps-install -Su openssl-devel`
+* Homebrew: `brew install openssl@3`
 
-If that did not help, something else might have caused Ruby's `openssl` extension to fail while compiling, but often there will not be any further information in the build log about this.
+> [!NOTE]
+> Keep in mind that ruby-build tries to detect an OpenSSL version already installed on the system and, failing that, it automatically downloads and installs a version of OpenSSL exclusively for use with Ruby. Therefore, the fact that a system OpenSSL version is missing should _not_ be a blocker for installing Ruby with ruby-build. The `Missing the OpenSSL lib?` error message, however, might be an indicator that something else went wrong when trying to link to an existing OpenSSL version.
 
-To look into the build log for the `openssl` extension specifically, take a note of the build directory named in `Inspect or clean up the working tree at <DIR>` of ruby-build's output, then find the `ext/openssl/mkmf.log` file there.
+If installing these extra packages did not help, something else might have caused Ruby's `openssl` extension to fail while compiling, but often there will not be any further information in ruby-build's log about this.
+
+To look into the build log for the `openssl` extension specifically, take a note of the build directory named in `Inspect or clean up the working tree at <DIR>` of ruby-build's output, then find the `ruby-*/ext/openssl/mkmf.log` file there.
 
 If you have multiple OpenSSL versions installed on the system, it might help to pick one explicitly:
 ```sh
