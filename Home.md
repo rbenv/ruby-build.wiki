@@ -50,7 +50,7 @@ Depending on your OS version, `libgdbm6` won't be available. In that case, try a
 ### RHEL/CentOS
 
 ```sh
-yum install -y autoconf gcc-6 patch bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
+yum install -y autoconf gcc-6 patch bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tar
 ```
 
 If you want to use [YJIT][], you need to use after RHEL8 and install rust.
