@@ -53,6 +53,12 @@ Depending on your OS version, `libgdbm6` won't be available. In that case, try a
 yum install -y autoconf gcc patch bzip2 openssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tar
 ```
 
+RHEL 9:
+
+```sh
+dnf install -y autoconf gcc patch bzip2 openssl-devel libffi-devel readline zlib-devel gdbm ncurses-devel tar perl-FindBin
+```
+
 If you want to use [YJIT][], you need to use after RHEL8 and install rust.
 
 ```sh
