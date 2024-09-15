@@ -59,6 +59,12 @@ RHEL 9:
 dnf install -y autoconf gcc patch bzip2 openssl-devel libffi-devel readline zlib-devel gdbm ncurses-devel tar perl-FindBin
 ```
 
+Rocky Linux 9
+The following is needed along with the __RHEL 9__ install
+```sh
+dnf --enablerepo=crb install libyaml-devel
+```
+
 If you want to use [YJIT][], you need to use after RHEL8 and install rust.
 
 ```sh
