@@ -22,7 +22,7 @@ We recommend using [Homebrew][] to manage installing packages on macOS.
 # install Xcode Command Line Tools
 xcode-select --install
 # install dependencies with Homebrew
-brew install openssl@3 readline libyaml gmp
+brew install openssl@3 readline libyaml gmp autoconf
 ```
 
 It is _no longer necessary to set RUBY_CONFIGURE_OPTS_ to explicitly link to Homebrew OpenSSL, since ruby-build will now automatically detect and link to a compatible OpenSSL version.
