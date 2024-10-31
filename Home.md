@@ -161,7 +161,13 @@ If you have multiple OpenSSL versions installed on the system, it might help to 
 ruby-build <version> <destination> -- --with-openssl-dir="$(brew --prefix openssl@3)"
 ```
 
-### Ruby 3.1.x on Apple Silicon
+### Ruby on Apple Silicon
+
+Suggestions that cover most of the cases:
+- check brew and Rosetta 2, `brew config` -- it should have `Rosetta 2: false`, if not, then do full reinstallation of brew and ensure that you are not using `arch` command anywhere
+- check if openssl installed by running `brew install openssl`
+- use `export RUBY_CFLAGS` env variable to avoid blocking warnings during compilation, e.g. `export RUBY_CFLAGS="-Wno-error=implicit-function-declaration"` -- read error log output and tune the flag as needed
+- for rubies older than 3.1, possibly another compiler required, use `export CC=gcc` env variable, which also requires `brew install gcc`
 
 Some macOS users on M1 laptops have experienced the following failures:
 
