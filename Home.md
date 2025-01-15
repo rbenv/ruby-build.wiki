@@ -163,21 +163,30 @@ ruby-build <version> <destination> -- --with-openssl-dir="$(brew --prefix openss
 
 ### Ruby on Apple Silicon
 
-Suggestions that cover most of the cases:
-- check brew and Rosetta 2, `brew config` -- it should have `Rosetta 2: false`, if not, then do full reinstallation of brew and ensure that you are not using `arch` command anywhere
-- check if openssl installed by running `brew install openssl`
-- use `export RUBY_CFLAGS` env variable to avoid blocking warnings during compilation, e.g. `export RUBY_CFLAGS="-Wno-error=implicit-function-declaration"` -- read error log output and tune the flag as needed
-- for rubies older than 3.1, possibly another compiler required, use `export CC=gcc` env variable, which also requires `brew install gcc`
+Compiling Ruby on Apple's ARM-based CPU architectures (called "M1", "M2", etc. in Apple's marketing and `amd64` in ruby-build) used to be tricky and failure-prone shortly after those CPUs just launched, but those issues are now largely resolved in upstream software and building Ruby 2.6 and newer on those systems should not need any special workarounds.
 
-Some macOS users on M1 laptops have experienced the following failures:
+The most common cause of compilation errors (typically indicated by a failure in the "readline" extension) is having migrated from an older, Intel-based Mac to Apple Silicon, which also migrated a previous Homebrew installation under the `/usr/local` prefix.
 
-```
-dyld: could not load inserted library
-...
-incompatible architecture (have 'arm64', need 'arm64e')
-```
+A migrated Homebrew install still largely works on the new machine; however, it will contain binaries and libraries compiled for the old `amd64` architecture instead of the native `arm64`, and when Ruby tries to use those libraries when compiling, it often fails with cryptic errors when building extensions such as "readline".
 
-See [this discussion for workarounds](https://github.com/rbenv/ruby-build/discussions/1961#discussioncomment-4031745).
+To check your Homebrew installation, run `brew config`:
+1. HOMEBREW_PREFIX should be `/opt/homebrew` on Apple Silicon and _not_ `/usr/local`;
+2. You should see `Rosetta 2: false`, which means that Homebrew is running natively and not under an emulated CPU architecture using Apple's Rosetta software. If the value is `true`, you should search your shell configuration files for tricks such as `arch -x86_64 brew` and _remove that_, as using CPU translation should not be necessary for Homebrew.
+
+Finally, if you're migrating Homebrew from `/usr/local` or have stopped using the `arch -x86_64 brew` trick, you should _reinstall all Homebrew formulae_ to make sure they're all compiled for native CPU architecture.
+
+To reinstall Homebrew:
+1. Run `brew bundle dump` to generate a Brewfile;
+2. (Optional) Run `less Brewfile` to inspect the list of formulae and other Homebrew software;
+3. [Uninstall Homebrew](https://github.com/Homebrew/install?tab=readme-ov-file#uninstall-homebrew) from `/usr/local`:
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)" -- --path=/usr/local
+   ```
+4. Install Homebrew to `/opt/homebrew`:
+   ```sh
+   NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+5. Run `brew bundle install` to reinstall everything listed in the Brewfile.
 
 ### `C compiler cannot create executables`
 
