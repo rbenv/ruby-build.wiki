@@ -186,7 +186,7 @@ To reinstall Homebrew:
    ```sh
    NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    ```
-5. Run `brew bundle install` to reinstall everything listed in the Brewfile.
+5. Run `/opt/homebrew/bin/brew bundle install` to reinstall everything listed in the Brewfile.
 
 ### `C compiler cannot create executables`
 
