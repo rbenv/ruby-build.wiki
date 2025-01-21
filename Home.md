@@ -25,7 +25,8 @@ xcode-select --install
 brew install openssl@3 readline libyaml gmp autoconf
 ```
 
-It is _no longer necessary to set RUBY_CONFIGURE_OPTS_ to explicitly link to Homebrew OpenSSL, since ruby-build will now automatically detect and link to a compatible OpenSSL version.
+> [!NOTE]
+> It is no longer necessary to set RUBY_CONFIGURE_OPTS to explicitly link to Homebrew OpenSSL, since ruby-build will now automatically detect and link to a compatible OpenSSL version.
 
 **Ruby 3.0** or older versions need OpenSSL 1.1 instead of OpenSSL 3. (Note that these Ruby versions are now unsupported upstream and might experience other build failures depending on OS and CPU architecture combinations.)
 ```sh
@@ -163,7 +164,7 @@ ruby-build <version> <destination> -- --with-openssl-dir="$(brew --prefix openss
 
 ### Ruby on Apple Silicon
 
-Compiling Ruby on Apple's ARM-based CPU architectures (called "M1", "M2", etc. in Apple's marketing and `amd64` in ruby-build) used to be tricky and failure-prone shortly after those CPUs just launched, but those issues are now largely resolved in upstream software and building Ruby 2.6 and newer on those systems should not need any special workarounds.
+Compiling Ruby on Apple's ARM-based CPU architectures (called "M1", "M2", etc. in Apple's marketing and `arm64` in ruby-build) used to be tricky and failure-prone shortly after those CPUs just launched, but those issues are now largely resolved in upstream software and building Ruby 2.6 and newer on those systems should not need any special workarounds.
 
 The most common cause of compilation errors (typically indicated by a failure in the "readline" extension) is having migrated from an older, Intel-based Mac to Apple Silicon, which also migrated a previous Homebrew installation under the `/usr/local` prefix.
 
