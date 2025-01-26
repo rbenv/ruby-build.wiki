@@ -139,6 +139,21 @@ git -C "$(rbenv root)"/plugins/ruby-build pull
 
 For more troubleshooting tips, check [the Discussions section](https://github.com/rbenv/ruby-build/discussions).
 
+### bigdecimal error
+
+Compiling Ruby 3.0 on macOS 14+ will fail due to a known bug in bigdecimal:
+
+```
+bigdecimal.c:303:5: error: 'maybe_unused' attribute cannot be applied to types
+```
+
+The solution is to apply an [upstream patch](https://github.com/ruby/ruby/commit/1dfe75b0beb7171b8154ff0856d5149be0207724) from Ruby 3.1:
+
+```
+brew install rbenv/tap/openssl@1.1
+curl -fsSL https://github.com/ruby/ruby/commit/1dfe75b0beb7171b8154ff0856d5149be0207724.patch | rbenv install 3.0.7 --patch
+```
+
 ### Missing OpenSSL
 
     The Ruby openssl extension was not compiled. Missing the OpenSSL lib?
@@ -189,6 +204,16 @@ To reinstall Homebrew:
    ```
 5. Run `/opt/homebrew/bin/brew bundle install` to reinstall everything listed in the Brewfile.
 
+### GNU binutils
+
+Compiling Ruby will fail with cryptic errors on macOS systems where GNU `binutils` was installed via Homebrew and linked into PATH:
+
+    ld: archive member '/' not a mach-o file in '.../libruby.3.4-static.a'
+
+The offending utilities are `ar` and `ranlib` which, when shadowing system `/usr/bin/ar` or `/usr/bin/ranlib`, cause problems in compiling Ruby.
+
+The solution is to unlink binutils (`brew unlink binutils`) or otherwise remove them from PATH if they were placed there manually.
+
 ### `C compiler cannot create executables`
 
 There can be different causes of this error and none of them are usually immediately apparent. However, often the cause is that the build environment is incomplete or broken. Make sure you first follow the instructions in [Suggested build environment](#suggested-build-environment).
@@ -238,7 +263,7 @@ such as 250 MB. You can check this with:
     mount | grep tmp
     df -h | grep tmp
 
-Compiling MRI requires at least 265 MB, so you should temporarily resize `/tmp`
+Compiling Ruby requires at least 265 MB, so you should temporarily resize `/tmp`
 to allow more usage:
 
     rm -rf /tmp/ruby-build*
