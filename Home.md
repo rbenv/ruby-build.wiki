@@ -218,7 +218,25 @@ The solution is to unlink binutils (`brew unlink binutils`) or otherwise remove 
 
 There can be different causes of this error and none of them are usually immediately apparent. However, often the cause is that the build environment is incomplete or broken. Make sure you first follow the instructions in [Suggested build environment](#suggested-build-environment).
 
-Having the Anaconda set of Python tools is [known to cause issues](https://github.com/rbenv/ruby-build/issues/1364) with building Ruby. The only know solution so far is to uninstall Anaconda.
+### Anaconda
+
+Having the Anaconda set of Python tools on the system is [known to cause issues](https://github.com/rbenv/ruby-build/issues/1364) with building Ruby, often resulting in compilation errors mentioning the `nm` utility:
+
+```
+error: nm: invalid argument --
+Usage: nm [-agnopruUmxjlfAPL[s segname sectname] [-] [-t format] [[-arch <arch_flag>] ...] [file ...]
+Undefined symbols for architecture arm64:
+...
+```
+
+This is because the Anaconda distribution adds its own set of command-line utilities to PATH, `nm` included, and that shadows the system utility of the same name. (The "Miniconda" distribution does not do the same and seems to be safe for Ruby for the time being.)
+
+The temporary solution is to deactivate Anaconda in the current shell, removing its utilities from PATH:
+```
+$ conda deactivate
+```
+
+The permanent solution would be to modify Anaconda behavior to [prevent it from auto-activating](https://docs.conda.io/projects/conda/en/stable/dev-guide/deep-dives/activation.html) in every new shell instance, or to uninstall Anaconda completely.
 
 ### `mkdir: /Volumes/Macintosh: Not a directory`
 
