@@ -50,6 +50,8 @@ Depending on your OS version, `libgdbm6` won't be available. In that case, try a
 
 ### RHEL/CentOS
 
+RHEL 8:
+
 ```sh
 yum install -y autoconf gcc patch bzip2 openssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tar
 ```
@@ -60,13 +62,15 @@ RHEL 9:
 dnf install -y autoconf gcc patch bzip2 openssl-devel libffi-devel readline zlib-devel gdbm ncurses-devel tar perl-FindBin
 ```
 
-Rocky Linux 9
-The following is needed along with the __RHEL 9__ install
+> [!NOTE]
+> If Ruby compilation fails with error related to its "psych" extension, try additionally installing the "libyaml" library with development headers. The `libyaml-devel` package might not be available from default repositories, but there are [instructions on how to additionally enable it](https://github.com/rbenv/ruby-build/issues/2437).
+
+For **Rocky Linux 9**, the following is needed in addition to the _RHEL 9_ instructions above:
 ```sh
 dnf --enablerepo=crb install libyaml-devel
 ```
 
-If you want to use [YJIT][], you need to use after RHEL8 and install rust.
+If you want Ruby to compile with [YJIT][], you need to use RHEL 8+ and install the Rust compiler:
 
 ```sh
 yum install -y rust
