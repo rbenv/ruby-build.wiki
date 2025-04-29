@@ -79,7 +79,23 @@ yum install -y rust
 ### Fedora
 
 ```sh
-dnf install -y autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel perl-FindBin
+dnf install -y autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin
+```
+
+#### Fedora >= v40
+
+Fedora 40+ switches the zlib library from zlib-devel to [zlib-ng-compat-devel](https://packages.fedoraproject.org/pkgs/zlib-ng/zlib-ng-compat-devel/)
+
+[More info](https://github.com/rvm/rvm/issues/5478) on rvm's issue tracker.
+
+```sh
+dnf install -y zlib-ng-compat-devel
+```
+
+#### Fedora <= v39
+
+```sh
+dnf install -y zlib-devel
 ```
 
 ### FreeBSD
