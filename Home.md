@@ -258,9 +258,9 @@ $ conda deactivate
 
 The permanent solution would be to modify Anaconda behavior to [prevent it from auto-activating](https://docs.conda.io/projects/conda/en/stable/dev-guide/deep-dives/activation.html) in every new shell instance, or to uninstall Anaconda completely.
 
-### Fedora 42 and Ruby 3.1 and older
+### Fedora 42 and Ruby 3.1
 
-Fedora 42 users have reported problems with compiling Ruby 3.1 or gems with native extensions. One failure reported has this stack trace:
+Fedora 42 users have reported problems with compiling Ruby 3.1 (or older) or installing gems with native extensions. One failure reported has this stack trace:
 
 ```
 enc/jis/props.kwd:146:1: error: conflicting types for ‘onig_jis_property’; have ‘const struct enc_property *(const char *, size_t)’ {aka ‘const struct enc_property *(const char *, long unsigned int)’}
