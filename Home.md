@@ -258,6 +258,25 @@ $ conda deactivate
 
 The permanent solution would be to modify Anaconda behavior to [prevent it from auto-activating](https://docs.conda.io/projects/conda/en/stable/dev-guide/deep-dives/activation.html) in every new shell instance, or to uninstall Anaconda completely.
 
+### Fedora 42 and Ruby 3.1 and older
+
+Fedora 42 users have reported problems with compiling Ruby 3.1 or gems with native extensions. One failure reported has this stack trace:
+
+```
+enc/jis/props.kwd:146:1: error: conflicting types for ‘onig_jis_property’; have ‘const struct enc_property *(const char *, size_t)’ {aka ‘const struct enc_property *(const char *, long unsigned int)’}
+enc/jis/props.kwd:40:35: note: previous declaration of ‘onig_jis_property’ with type ‘const struct enc_property *(void)’
+   40 | static const struct enc_property *onig_jis_property(/*!ANSI{*/const char *str, unsigned int len/*}!ANSI*/);
+      |                                   ^~~~~~~~~~~~~~~~~
+make[1]: *** [enc.mk:645: enc/euc_jp.o] Error 1
+```
+
+The problem, it seems, stems from `gcc` version in Fedora 42 being gcc v15, and a known workaround is to [use gcc v14 for Ruby compilation](https://github.com/rbenv/ruby-build/discussions/2529#discussioncomment-13137851):
+
+```sh
+sudo dnf install gcc14-0:14.2.1-8.fc42.x86_64
+CC="$(which gcc-14)" rbenv install 3.1.7
+```
+
 ### `mkdir: /Volumes/Macintosh: Not a directory`
 
 This can occur if you have [more than one disk drive][disks] and your home
