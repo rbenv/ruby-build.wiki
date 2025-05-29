@@ -1,1 +1,0 @@
-https://github.com/rbenv/ruby-build/wiki#missing-openssl
