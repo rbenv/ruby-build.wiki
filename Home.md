@@ -43,7 +43,10 @@ ruby-build 3.2.2 /opt/rubies/ruby-3.2.2 -- --enable-yjit
 ### Ubuntu/Debian/Mint
 
 ```sh
-apt-get install autoconf patch build-essential rustc libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libgmp-dev libncurses5-dev libffi-dev libgdbm6 libgdbm-dev libdb-dev
+# Minimum requirement of the latest stable version
+apt-get install build-essential autoconf libssl-dev libyaml-dev zlib1g-dev libffi-dev libgmp-dev rustc
+# The old stable versions are also required the following packages
+apt-get patch libreadline6-dev libncurses5-dev libgdbm6 libgdbm-dev libdb-dev
 ```
 
 Depending on your OS version, `libgdbm6` won't be available. In that case, try an earlier version, such as `libgdbm5`.
