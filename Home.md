@@ -280,6 +280,16 @@ make[1]: *** [enc.mk:645: enc/euc_jp.o] Error 1
 
 The problem, it seems, stems from `gcc` version in Fedora 42 being gcc v15, and a known workaround is to [use gcc v14 for Ruby compilation](https://github.com/rbenv/ruby-build/discussions/2529#discussioncomment-13137851):
 
+#### Universal Blue / Atomic Desktops with `dnf` disabled, or any other Fedora
+
+This should work on Aurora, Bazzite, BlueFin, and uCore systems:
+
+```
+CFLAGS="-std=gnu17" rbenv install 3.1.7
+```
+
+#### Non-Atomic Desktops with `dnf` available
+
 ```sh
 sudo dnf install gcc14-0:14.2.1-8.fc42.x86_64
 CC="$(which gcc-14)" rbenv install 3.1.7
