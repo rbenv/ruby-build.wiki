@@ -290,6 +290,13 @@ CFLAGS="-std=gnu17" rbenv install 3.1.7
 
 This works because [GCC v15 upgraded the default mode from gnu17 to gnu23](https://gcc.gnu.org/gcc-15/changes.html#c), and we can use a flag to configure it to the older standard.
 
+This same trick works as-is for Ruby 3.0 once a C++ compiler is installed.  You can get that with an atomic build as follows:
+
+```
+sudo rpm-ostree install gcc-c++
+systemctl reboot
+```
+
 #### Non-Atomic Desktops with `dnf` available
 
 ```sh
