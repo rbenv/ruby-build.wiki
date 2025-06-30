@@ -268,7 +268,7 @@ The permanent solution would be to modify Anaconda behavior to [prevent it from 
 
 ### Fedora 42 and Ruby 3.1
 
-Fedora 42 users have reported problems with compiling Ruby 3.1 (or older) or installing gems with native extensions. One failure reported has this stack trace:
+Fedora 42 users have reported problems with compiling Ruby 3.1 (and older) or installing gems with native extensions. One failure reported has this stack trace:
 
 ```
 enc/jis/props.kwd:146:1: error: conflicting types for ‘onig_jis_property’; have ‘const struct enc_property *(const char *, size_t)’ {aka ‘const struct enc_property *(const char *, long unsigned int)’}
@@ -278,32 +278,20 @@ enc/jis/props.kwd:40:35: note: previous declaration of ‘onig_jis_property’ w
 make[1]: *** [enc.mk:645: enc/euc_jp.o] Error 1
 ```
 
-The problem, it seems, stems from `gcc` version in Fedora 42 being gcc v15, and a known workaround is to [use gcc v14 for Ruby compilation](https://github.com/rbenv/ruby-build/discussions/2529#discussioncomment-13137851):
-
-#### Universal Blue / Atomic Desktops with `dnf` disabled, or any other Fedora
-
-This should work on Aurora, Bazzite, BlueFin, and uCore systems:
+The problem, it seems, stems from GCC version in Fedora 42 being gcc v15, which has updated [the default mode from gnu17 to gnu23](https://gcc.gnu.org/gcc-15/changes.html#c). Ruby 3.1 and older does not compile in the "gnu23" mode, so the solution is to use compiler flags to downgrade the mode to "gnu17":
 
 ```
-CFLAGS="-std=gnu17" rbenv install 3.1.7
+RUBY_CFLAGS="-std=gnu17" rbenv install 3.1.7
 ```
 
-This works because [GCC v15 upgraded the default mode from gnu17 to gnu23](https://gcc.gnu.org/gcc-15/changes.html#c), and we can use a flag to configure it to the older standard.
+The same workaround should also apply to Aurora, Bazzite, BlueFin, and uCore systems.
 
-This same trick works as-is for Ruby 2.7 & 3.0 once a C++ compiler is installed.  You can get that with an atomic build as follows:
+For Ruby 2.7 & 3.0, the workaround also requires a C++ compiler for some reason (Ruby source files are C, not C++).
 
 ```
 sudo rpm-ostree install gcc-c++
 systemctl reboot
-CFLAGS="-std=gnu17" rbenv install 3.0.7
-CFLAGS="-std=gnu17" rbenv install 2.7.8
-```
-
-#### Non-Atomic Desktops with `dnf` available
-
-```sh
-sudo dnf install gcc14-0:14.2.1-8.fc42.x86_64
-CC="$(which gcc-14)" rbenv install 3.1.7
+RUBY_CFLAGS="-std=gnu17" rbenv install 3.0.7
 ```
 
 ### `mkdir: /Volumes/Macintosh: Not a directory`
