@@ -118,6 +118,12 @@ pkg install devel/autoconf devel/bison devel/patch lang/gcc lang/rust databases/
 zypper install -y gcc make rust patch automake bzip2 libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel
 ```
 
+### Solus
+
+```sh
+eopkg it autoconf gmp-devel libffi-devel rust openssl-devel yaml-devel zlib-ng-devel -c system.devel
+```
+
 ### Arch Linux
 
 ```sh
