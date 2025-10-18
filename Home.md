@@ -246,12 +246,18 @@ Perhaps counter-intuitively, the Ruby build system can use another pre-existing 
 
 One solution is to use configure flags to explicitly point the build system to a working Ruby version on the system:
 ```sh
-ruby-build 3.4.6 /path/to/ruby -- --with-baseruby=/usr/bin/ruby
+ruby-build 3.4.7 /path/to/ruby -- --with-baseruby=/usr/bin/ruby
 ```
 
 Another solution, if using rbenv, is to ensure the "global" Ruby version isn't JRuby:
 ```sh
-rbenv global 3.3.5
+rbenv global 3.4.7
+```
+
+If you don't have any versions of Ruby installed other than JRuby, another option that works just fine is
+
+```sh
+rbenv install 3.4.7 -- --without-baseruby
 ```
 
 ### GNU binutils
