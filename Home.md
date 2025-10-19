@@ -242,7 +242,7 @@ To reinstall Homebrew:
 
 This error can happen if JRuby was found in PATH and selected as a "base ruby" when building a new Ruby version.
 
-Perhaps counter-intuitively, the Ruby build system can use another pre-existing Ruby that is already on the system; it calls that a "base ruby" or "BASERUBY". However, when the "base ruby" is itself unsuitable, like JRuby seems to be, that can halt the installation of a new Ruby version with a cryptic RuntimeError.
+Perhaps counter-intuitively, the Ruby build system may use another pre-existing Ruby that is already on the system; it calls that a "base ruby" or "BASERUBY". However, when the "base ruby" is itself unsuitable, like JRuby seems to be, that can halt the installation of a new Ruby version with a cryptic RuntimeError.
 
 One solution is to use configure flags to explicitly point the build system to a working Ruby version on the system:
 ```sh
@@ -251,7 +251,7 @@ ruby-build 3.4.7 /path/to/ruby -- --with-baseruby=/usr/bin/ruby
 
 Another solution, if using rbenv, is to ensure the "global" Ruby version isn't JRuby:
 ```sh
-rbenv global 3.4.7
+rbenv global 3.3.9
 ```
 
 If you don't have any versions of Ruby installed other than JRuby, another option that works just fine is
