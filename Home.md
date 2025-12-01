@@ -135,7 +135,7 @@ If needed, install [gcc6](https://aur.archlinux.org/packages/gcc6) from the AUR.
 ### Alpine Linux
 
 ```sh
-apk add build-base gcc6 patch bzip2 libffi-dev openssl-dev ncurses-dev gdbm-dev zlib-dev readline-dev yaml-dev
+apk add build-base gcc patch bzip2 libffi-dev openssl-dev ncurses-dev gdbm-dev zlib-dev readline-dev yaml-dev
 ```
 
 If you plan to use [YJIT][], the `rust` package will also be required
