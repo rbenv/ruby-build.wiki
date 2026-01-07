@@ -48,7 +48,7 @@ Minimum requirement of the latest stable version
 apt-get install build-essential autoconf libssl-dev libyaml-dev zlib1g-dev libffi-dev libgmp-dev rustc
 ```
 
-The old stable versions are also required the following packages
+Old stable versions also require the following packages:
 
 ```sh
 apt-get install patch libreadline6-dev libncurses5-dev libgdbm6 libgdbm-dev libdb-dev
