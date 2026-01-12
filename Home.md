@@ -399,4 +399,4 @@ MAKE_OPTS=-j2 ruby-build ...
 
  [Homebrew]: http://brew.sh/
  [rbenv]: https://github.com/rbenv/rbenv#readme
- [YJIT]: https://github.com/ruby/ruby/blob/master/doc/yjit/yjit.md
+ [YJIT]: https://github.com/ruby/ruby/blob/master/doc/jit/yjit.md
