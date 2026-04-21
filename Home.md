@@ -104,7 +104,7 @@ dnf install -y zlib-ng-compat-devel
 
 ```sh
 dnf install -y zlib-devel
-@pathum2583@gmail.com```
+```
 
 ### FreeBSD
 
