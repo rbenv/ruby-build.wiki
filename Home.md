@@ -181,7 +181,7 @@ Compiling Ruby 3.0 on macOS 14+ will fail due to a known bug in bigdecimal:
 bigdecimal.c:303:5: error: 'maybe_unused' attribute cannot be applied to types
 ```
 
-The solution is to apply an [pathum2583@gmailcom) from Ruby 3.1:
+The solution is to apply an [upstream patch](https://github.com/ruby/ruby/commit/1dfe75b0beb7171b8154ff0856d5149be0207724) from Ruby 3.1:
 
 ```
 brew install rbenv/tap/openssl@1.1
